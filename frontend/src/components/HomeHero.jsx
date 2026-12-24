@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import { client } from '../config/client.js';
+import { Link } from 'react-router';
 
 const slides = [
   {
@@ -50,13 +51,17 @@ export default function HomeHero() {
       onFocusCapture={() => setPaused(true)} onBlurCapture={() => setPaused(false)}>
       {slides.map((slide, position) => (
         <div key={slide.image} className={`sdr-hero-layer${position === index ? ' is-active' : ''}`}
-          style={{ backgroundImage: `linear-gradient(90deg, #083e30f2 0%, #083e30cc 48%, #0a4d3c88 100%), url('${slide.image}')` }}
+          style={{ backgroundImage: `linear-gradient(90deg, #26324af0 0%, #26324acc 48%, #26324a55 100%), url('${slide.image}')` }}
           aria-hidden="true" />
       ))}
       <div className="sdr-hero-inner">
         <p className="sdr-hero-eyebrow" key={`eyebrow-${index}`}>{active.eyebrow}</p>
         <h1 key={`title-${index}`}>{active.title.split('\n').map((line, i) => <span key={i}>{line}{i < active.title.split('\n').length - 1 && <br />}</span>)}</h1>
         <p className="sdr-hero-copy" key={`copy-${index}`}>{active.copy}</p>
+        <div className="sdr-hero-actions">
+          <Link className="button" to="/shop">Shop plants</Link>
+          <Link className="button button-outline" to="/shop?category=gifting">Explore return gifts</Link>
+        </div>
         <div className="sdr-hero-dots" role="tablist" aria-label="Hero slides">
           {slides.map((slide, position) => (
             <button key={slide.image} type="button" role="tab" aria-selected={position === index}

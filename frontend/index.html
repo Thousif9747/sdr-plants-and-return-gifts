@@ -3,15 +3,17 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0a4d3c">
+    <meta name="theme-color" content="#26324a">
     <meta name="robots" content="noindex">
     <meta name="description" content="SDR Plants and Return Gifts — plants and return gifts for your home and functions.">
     <title>SDR Plants and Return Gifts</title>
     <style>
-      .sdr-opening { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; pointer-events: none; background: #083e30; color: #fff6f4; animation: sdr-opening-exit .3s .85s both; }
-      .sdr-opening-lockup { text-align: center; padding: 1rem; }
+      .sdr-opening { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; pointer-events: none; background: radial-gradient(circle at 12% 85%, #dfe9d8 0, transparent 35%), radial-gradient(circle at 88% 12%, #e8deef 0, transparent 35%), #f7f4ec; color: #26324a; animation: sdr-opening-exit .3s .85s both; }
+      .sdr-opening-lockup { text-align: center; padding: 2rem; }
+      .sdr-opening-mark { display: grid; place-items: center; width: 58px; height: 58px; margin: 0 auto 1rem; border: 1px solid #a58dbd; border-radius: 18px; background: #fffdf8; color: #665685; box-shadow: 0 12px 30px #26324a15; }
       .sdr-opening-name { font: 600 clamp(2rem, 8vw, 3.5rem)/1.05 "Cormorant Garamond", Georgia, serif; letter-spacing: .01em; }
-      .sdr-opening-sub { margin: .5rem 0 0; color: #e7d8bf; font: 700 .85rem/1.4 Manrope, system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+      .sdr-opening-sub { margin: .5rem 0 0; color: #665685; font: 700 .85rem/1.4 Manrope, system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+      .sdr-opening-line { display: block; width: 72px; height: 3px; margin: 1.25rem auto 0; border-radius: 999px; background: #e5a83b; }
       @keyframes sdr-opening-exit { to { opacity: 0; visibility: hidden; } }
       @media (prefers-reduced-motion: reduce) { .sdr-opening { display: none; } }
     </style>
@@ -19,8 +21,10 @@
   <body>
     <div class="sdr-opening" aria-hidden="true">
       <div class="sdr-opening-lockup">
+        <span class="sdr-opening-mark"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M8 25c0-9 5-15 16-18-1 11-7 17-16 18Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 25c4-7 8-10 16-18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
         <div class="sdr-opening-name">SDR PLANTS</div>
-        <p class="sdr-opening-sub">Green Gift For Every Occasion</p>
+        <p class="sdr-opening-sub">Plants &amp; Return Gifts</p>
+        <span class="sdr-opening-line"></span>
       </div>
     </div>
     <script>

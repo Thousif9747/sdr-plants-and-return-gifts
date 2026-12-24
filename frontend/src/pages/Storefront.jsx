@@ -3,7 +3,7 @@ import StoreLocation from '../components/StoreLocation.jsx';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import preview from '../catalogPreview.js';
 import { usePublicApi } from '../hooks/usePublicApi.js';
-import { ArrowRight, Gift, Grid2X2, Heart, House, Leaf, Menu, MessageCircle, Phone, Search, ShoppingBag, Sprout, Truck, UserRound } from 'lucide-react';
+import { ArrowRight, Gift, Grid2X2, Heart, House, Leaf, Menu, MessageCircle, Phone, Search, ShoppingBag, Sparkles, Sprout, Truck, UserRound } from 'lucide-react';
 import { client, whatsappUrl } from '../config/client.js';
 import { Link, NavLink, Outlet, useLocation, useNavigate, useParams, useSearchParams } from 'react-router';
 import { accountRequest, useSession } from '../context/Session.jsx';
@@ -174,6 +174,50 @@ function CategoryTiles({ categories, compact = false }) {
   );
 }
 
+const quickPickCategories = [
+  ['gifting', 'Return gifts'],
+  ['indoor-plants', 'Indoor plants'],
+  ['outdoor-plants', 'Outdoor plants'],
+];
+
+function QuickPick() {
+  const [category, setCategory] = useState('gifting');
+  const [budget, setBudget] = useState('');
+  const query = new URLSearchParams({ category, in_stock: 'true' });
+  if (budget === 'under-500') query.set('max_price', '500');
+  if (budget === '500-1000') { query.set('min_price', '500'); query.set('max_price', '1000'); }
+  if (budget === 'over-1000') query.set('min_price', '1000');
+  const matches = usePublicApi(`catalog/products/?${query}`);
+
+  return (
+    <section className="store-section home-quick-pick" aria-labelledby="quick-pick-title">
+      <div className="home-quick-pick-copy">
+        <span className="sdr-kicker"><Sparkles size={16} aria-hidden="true" /> A little help choosing</span>
+        <h2 id="quick-pick-title">Find something they’ll love.</h2>
+        <p>Pick what you’re shopping for and your budget. We’ll show you matching items from the store.</p>
+      </div>
+      <div className="home-quick-pick-controls">
+        <span className="home-quick-pick-label">I’m looking for</span>
+        <div className="home-quick-pick-options" role="group" aria-label="Product type">
+          {quickPickCategories.map(([value, label]) => <button key={value} type="button" aria-pressed={category === value} onClick={() => setCategory(value)}>{label}</button>)}
+        </div>
+        <label className="home-quick-pick-budget">My budget
+          <select value={budget} onChange={event => setBudget(event.target.value)}>
+            <option value="">Any price</option>
+            <option value="under-500">Under ₹500</option>
+            <option value="500-1000">₹500–₹1,000</option>
+            <option value="over-1000">Above ₹1,000</option>
+          </select>
+        </label>
+        <div className="home-quick-pick-result">
+          <span role="status">{matches.data ? `${matches.data.count ?? list(matches.data).length} matching items` : matches.error ? 'Browse the full collection' : 'Finding matches…'}</span>
+          <Link className="button" to={`/shop?${query}`}>See my picks <ArrowRight size={17} aria-hidden="true" /></Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function Categories() {
   const state = usePublicApi('catalog/categories/?all=true');
   const categories = list(state.data);
@@ -217,6 +261,12 @@ export function StoreHome() {
           <Link className="button button-outline" to="/contact?topic=gifting">Bulk Order Enquiry</Link>
           <a className="button button-outline" href={whatsappUrl} target="_blank" rel="noopener noreferrer">Enquire on WhatsApp</a>
         </div>
+      </section>
+      <QuickPick />
+      <section className="store-section home-help-paths" aria-label="Helpful ways to shop">
+        <Link to="/plant-finder"><Sprout size={26} aria-hidden="true" /><span><strong>Find your kind of plant</strong><small>Match a plant to your space and light.</small></span><ArrowRight size={18} aria-hidden="true" /></Link>
+        <Link to="/contact?topic=gifting"><Gift size={26} aria-hidden="true" /><span><strong>Planning return gifts?</strong><small>Tell us your occasion and quantity.</small></span><ArrowRight size={18} aria-hidden="true" /></Link>
+        <Link to="/delivery-check"><Truck size={26} aria-hidden="true" /><span><strong>Check your delivery area</strong><small>See availability before you shop.</small></span><ArrowRight size={18} aria-hidden="true" /></Link>
       </section>
       <section className="store-section sdr-showcase sdr-showcase-alt">
         <div className="section-heading">
