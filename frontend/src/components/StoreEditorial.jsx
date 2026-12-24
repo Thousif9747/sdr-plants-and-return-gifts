@@ -72,7 +72,7 @@ export function HomeClosingSections() {
       </section>}
       <section className="store-section">
         <div className="section-heading"><div><h2>Return Gifts</h2><p>Choose return gifts and set the quantity you need for your function.</p></div><Link to="/shop?category=gifting">Shop Return Gifts <ArrowUpRight size={16} aria-hidden="true" /></Link></div>
-        <HomeProductPages query="category=gifting&in_stock=true&display_order=home:gifts" label="Return gifts" />
+        <HomeProductPages query="category=gifting" label="Return gifts" />
       </section>
     </>
   );

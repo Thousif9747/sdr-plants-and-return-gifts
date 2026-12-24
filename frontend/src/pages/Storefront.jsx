@@ -192,23 +192,24 @@ export function StoreHome() {
       <nav id="categories" aria-label="Shop categories">
         <CategoryTiles compact categories={list(categories.data).filter(category => !category.parent)} />
       </nav>
-      <section className="store-section favourites">
-        <div className="section-heading"><h2>Best Sellers</h2><Link to="/shop">View All Products <ArrowRight size={17} /></Link></div>
-        <HomeProductPages query="is_featured=true&display_order=home:featured" label="Best sellers" />
-      </section>
-      <section className="store-section">
-        <div className="section-heading"><div><h2>Return Gifts</h2><p>Set the quantity you need for functions and bulk orders.</p></div>
-          <Link to={shopLink('gifting')}>Shop Return Gifts <ArrowRight size={17} aria-hidden="true" /></Link></div>
-        <HomeProductPages query="category=gifting&in_stock=true&display_order=home:gifts" label="Return gifts" />
+      <section className="store-section favourites sdr-showcase">
+        <div className="section-heading">
+          <div><span className="sdr-kicker">Curated for celebrations</span><h2>Return Gifts</h2><p>Thoughtful hampers for weddings, birthdays and every function. Set the quantity you need.</p></div>
+          <Link to={shopLink('gifting')}>Shop Return Gifts <ArrowRight size={17} aria-hidden="true" /></Link>
+        </div>
+        <HomeProductPages query="category=gifting" label="Return gifts" empty="Return gifts will appear here soon." />
         <div className="control-row">
-          <Link className="button" to={shopLink('gifting')}>Shop Return Gifts</Link>
+          <Link className="button" to={shopLink('gifting')}>Browse All Gifts</Link>
           <Link className="button button-outline" to="/contact?topic=gifting">Bulk Order Enquiry</Link>
           <a className="button button-outline" href={whatsappUrl} target="_blank" rel="noopener noreferrer">Enquire on WhatsApp</a>
         </div>
       </section>
-      <section className="store-section">
-        <div className="section-heading"><h2>Shop Plants</h2><Link to="/shop">View All Plants <ArrowRight size={17} /></Link></div>
-        <HomeProductPages query="display_order=home:featured" label="Plants" />
+      <section className="store-section sdr-showcase sdr-showcase-alt">
+        <div className="section-heading">
+          <div><span className="sdr-kicker">Something for every budget</span><h2>Budget-Friendly Picks</h2><p>Simple, charming return gifts to delight your guests.</p></div>
+          <Link to="/shop?category=gifting&ordering=base_price">View All Gifts <ArrowRight size={17} aria-hidden="true" /></Link>
+        </div>
+        <HomeProductPages query="category=gifting&ordering=base_price" label="Budget-friendly return gifts" empty="Return gifts will appear here soon." />
       </section>
       <section className="store-section">
         <div className="sdr-enquiry-band">

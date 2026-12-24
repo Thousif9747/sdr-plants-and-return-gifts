@@ -1063,3 +1063,27 @@ h3 { font-size: 1.4rem; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 }
+
+/* ===== Home page product showcase ===== */
+.sdr-kicker {
+  display: inline-block; margin-bottom: .35rem; color: var(--sdr-brass);
+  font-size: .68rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+}
+.store-home .section-heading p { margin: .25rem 0 0; color: var(--sdr-stone); font-size: .88rem; }
+.store-home .store-products { grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: 1.15rem; }
+.sdr-showcase-alt {
+  background: linear-gradient(90deg, #fff0ece6, #e7d8bf66), url('/images/botanical-hero-small.webp') right center / cover no-repeat;
+  border: 1px solid var(--sdr-sand); border-radius: 1rem; padding-inline: clamp(1rem, 3vw, 2rem);
+}
+.catalog-shop-card { transition: transform .22s ease, box-shadow .22s ease; box-shadow: 0 6px 20px #083e300d; }
+.catalog-shop-card:hover { transform: translateY(-3px); box-shadow: 0 14px 34px #083e301f; }
+.catalog-shop-card .product-card-price strong { color: var(--sdr-forest-dark); }
+.catalog-shop-card > .catalog-action.catalog-unavailable {
+  background: var(--sdr-cream); color: var(--sdr-forest); border: 1px solid var(--sdr-brass); opacity: 1;
+}
+.catalog-shop-card > a.catalog-action.catalog-unavailable:hover { background: var(--sdr-beige); }
+.home-product-pagination .button { border-radius: 999px; }
+@media (prefers-reduced-motion: reduce) {
+  .catalog-shop-card { transition: none; }
+  .catalog-shop-card:hover { transform: none; }
+}

@@ -4,6 +4,8 @@ import { Link } from 'react-router';
 import { ProductCard } from './DesignKit.jsx';
 import { useCart } from '../context/GuestCart.jsx';
 import { usePublicApi } from '../hooks/usePublicApi.js';
+import preview from '../catalogPreview.js';
+import { whatsappUrl } from '../config/client.js';
 
 const preferenceLabels = {
   plant_placement: { indoor: 'indoor spaces', balcony: 'balconies', outdoor: 'outdoor spaces' },
@@ -59,7 +61,11 @@ function CatalogItem({ product, preferences }) {
             aria-label={`Add ${product.name} to cart`} onClick={quickAdd}>
             {message === 'Added to cart' ? <Check size={16} aria-hidden="true" /> : <ShoppingBag size={16} aria-hidden="true" />} {atLimit ? 'Stock limit reached' : 'Add to Cart'}
           </button>
-      ) : <span className="catalog-action catalog-unavailable">Out of Stock</span>}
+      ) : preview ? (
+        <a className="catalog-action catalog-unavailable" href={whatsappUrl} target="_blank" rel="noopener noreferrer">Enquire to Order</a>
+      ) : (
+        <Link className="catalog-action catalog-unavailable" to="/contact?topic=gifting">Enquire to Order</Link>
+      )}
       {message && <p className="catalog-add-status" role="status">{message} {message === 'Added to cart' && <Link to="/cart">View cart</Link>}</p>}
     </div>
   );
@@ -70,10 +76,10 @@ export function CatalogProducts({ products, preferences }) {
 }
 
 export default function ProductSuggestions({ category, exclude, title }) {
-  const params = new URLSearchParams({ in_stock: 'true' });
+  const params = new URLSearchParams();
   if (category) params.set('category', category);
   const primary = usePublicApi(`catalog/products/?${params}`);
-  const fallback = usePublicApi('catalog/products/?in_stock=true&is_featured=true');
+  const fallback = usePublicApi('catalog/products/');
   const used = new Set(exclude);
   const matches = [...(primary.data?.results ?? []), ...(fallback.data?.results ?? [])].filter(product => {
     if (used.has(product.slug)) return false;
