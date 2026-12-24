@@ -28,7 +28,7 @@ Open /design at the local address Vite prints. Run the build check with `npm.cmd
 
 ## Static catalog demo
 
-`npm.cmd --prefix frontend run build:demo` builds a static catalog demo from `frontend/catalog-demo/catalog-preview.json` and its media. Vercel (`frontend/vercel.json`) and GitHub Pages (`.github/workflows/deploy-pages.yml`) deploy this demo, which supports browsing, cart, and demo checkout without a backend. Real orders, payments, stock updates, and admin require the Django API (`deploy/ec2/`).
+`npm.cmd --prefix frontend run build:demo` builds a static catalog demo from `frontend/catalog-demo/catalog-preview.json` and its media. Vercel (`frontend/vercel.json`, e.g. `https://frontend-fawn-three-96.vercel.app`) and GitHub Pages (`.github/workflows/deploy-pages.yml`) deploy this demo, which supports browsing, cart, and demo checkout without a backend. Real orders, payments, stock updates, and admin require the Django API (`deploy/ec2/`).
 
 ## Intended architecture
 
