@@ -26,6 +26,10 @@ npm.cmd --prefix frontend run dev
 
 Open /design at the local address Vite prints. Run the build check with `npm.cmd --prefix frontend run build`.
 
+## Static catalog demo
+
+`npm.cmd --prefix frontend run build:demo` builds a static catalog demo from `frontend/catalog-demo/catalog-preview.json` and its media. Vercel (`frontend/vercel.json`) and GitHub Pages (`.github/workflows/deploy-pages.yml`) deploy this demo, which supports browsing, cart, and demo checkout without a backend. Real orders, payments, stock updates, and admin require the Django API (`deploy/ec2/`).
+
 ## Intended architecture
 
 React Router will separate customer, staff, and delivery partner views. Django REST Framework will enforce access to API resources and own inventory, pricing, tax, order, and payment state. PostgreSQL will store transactional data and audit histories. Redis will support caching and throttling. Nginx will serve the React build and forward API requests to Gunicorn. Firebase will support push notifications. Public catalog images and private payment and claim files will use separate access rules.
