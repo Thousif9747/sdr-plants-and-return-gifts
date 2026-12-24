@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Check, ShoppingBag } from 'lucide-react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import { ProductCard } from './DesignKit.jsx';
 import { useCart } from '../context/GuestCart.jsx';
 import { usePublicApi } from '../hooks/usePublicApi.js';
@@ -19,6 +19,7 @@ function CatalogItem({ product, preferences }) {
     preferences?.get(key) && preferences.get(key) === product[key] ? [labels[product[key]]] : [],
   );
   const { add, items, loading, saving, awaitingCart } = useCart();
+  const navigate = useNavigate();
   const [message, setMessage] = useState('');
   const variants = (product.variants ?? []).filter(variant => variant.is_active);
   const variant = variants[0];
@@ -34,10 +35,18 @@ function CatalogItem({ product, preferences }) {
   const atLimit = (current?.quantity ?? 0) >= (variant?.stock ?? product.stock);
   const path = `/products/${product.slug}`;
 
-  async function quickAdd() {
+  async function quickAdd(checkout = false) {
     setMessage('');
-    const added = await add(product, variant);
-    setMessage(added ? 'Added to cart' : 'Could not add this item. Please try again.');
+    const added = await add(product, variant, 1);
+    if (!added) {
+      setMessage('Could not add this item. Please try again.');
+      return;
+    }
+    if (checkout) {
+      navigate('/checkout');
+      return;
+    }
+    setMessage('Added to cart');
   }
 
   return (
@@ -57,10 +66,14 @@ function CatalogItem({ product, preferences }) {
       {purchasable ? (
         variants.some(option => option.bundle_plants?.length) ? <Link className="catalog-action" to={path}>Build Your Bundle</Link> :
         variants.length > 1 || variants.some(option => option.plant_size) ? <Link className="catalog-action" to={path}>Choose Options</Link> :
-          <button className="catalog-action" type="button" disabled={loading || saving || awaitingCart || atLimit}
-            aria-label={`Add ${product.name} to cart`} onClick={quickAdd}>
-            {message === 'Added to cart' ? <Check size={16} aria-hidden="true" /> : <ShoppingBag size={16} aria-hidden="true" />} {atLimit ? 'Stock limit reached' : 'Add to Cart'}
-          </button>
+          <div className="catalog-card-actions">
+            <button className="catalog-action" type="button" disabled={loading || saving || awaitingCart || atLimit}
+              aria-label={`Add ${product.name} to cart`} onClick={() => quickAdd(false)}>
+              {message === 'Added to cart' ? <Check size={14} aria-hidden="true" /> : <ShoppingBag size={14} aria-hidden="true" />} {atLimit ? 'Stock limit reached' : 'Add to Cart'}
+            </button>
+            <button className="catalog-action catalog-buy-now" type="button" disabled={loading || saving || awaitingCart || atLimit}
+              onClick={() => quickAdd(true)}>Buy Now</button>
+          </div>
       ) : preview ? (
         <a className="catalog-action catalog-unavailable" href={whatsappUrl} target="_blank" rel="noopener noreferrer">Enquire to Order</a>
       ) : (

@@ -38,14 +38,21 @@ export function StoreLayout() {
   }, []);
   const previousCount = useRef(null);
   const [sprout, setSprout] = useState(0);
+  const [cartToast, setCartToast] = useState(false);
   useLayoutEffect(() => {
     if (pathname.startsWith('/products/')) window.scrollTo({ top: 0, behavior: 'instant' });
   }, [pathname]);
   useEffect(() => {
     if (loading) { previousCount.current = null; return; }
     if (previousCount.current === 0 && count > 0) setSprout(value => value + 1);
+    if (previousCount.current !== null && count > previousCount.current) setCartToast(true);
     previousCount.current = count;
   }, [count, loading]);
+  useEffect(() => {
+    if (!cartToast) return undefined;
+    const timer = window.setTimeout(() => setCartToast(false), 6000);
+    return () => window.clearTimeout(timer);
+  }, [cartToast, count]);
   return (
     <>
       <a className="skip-link" href="#store-main">Skip to content</a>
@@ -74,6 +81,13 @@ export function StoreLayout() {
           </Link>
         </div>
       </header>
+      {cartToast && <div className="sdr-cart-toast" role="status">
+        <ShoppingBag size={18} aria-hidden="true" />
+        <span>Added to cart · {count} {count === 1 ? 'item' : 'items'}</span>
+        <Link className="button" to="/checkout" onClick={() => setCartToast(false)}>Checkout</Link>
+        <Link className="button button-outline" to="/cart" onClick={() => setCartToast(false)}>View Cart</Link>
+        <button type="button" className="sdr-cart-toast-close" aria-label="Dismiss notification" onClick={() => setCartToast(false)}>×</button>
+      </div>}
       <main id="store-main"><Outlet /></main>
       <StoreFooter />
       {pathname === '/' && (
