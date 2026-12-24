@@ -40,7 +40,7 @@ export default function BundleBuilder({ product, variants }) {
   }
 
   return <section className="store-section bundle-builder">
-    <Link to="/shop?category=combos">All plant combos</Link>
+    <Link to="/shop">Browse the shop</Link>
     <h1>{product.name}</h1>
     <p>{product.description}</p>
     <div className="bundle-summary">

@@ -10,7 +10,7 @@ export function ArticleList({ kind }) {
   const page = Math.max(1, Number(params.get('page')) || 1);
   const { data, error } = usePublicApi(`content/articles/?kind=${kind}&page=${page}`);
   const isCare = kind === 'care';
-  const featured = isCare && data?.results.find(article => article.slug === 'monstera-care-guide');
+  const featured = isCare && data?.results.find(article => article.cover);
   const shortcuts = isCare ? [
     ['Watering', 'watering-houseplants'], ['Light', 'finding-the-right-light'], ['Repotting', 'repotting-houseplants'],
   ].filter(([, slug]) => data?.results.some(article => article.slug === slug)) : [];

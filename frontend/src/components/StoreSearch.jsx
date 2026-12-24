@@ -22,7 +22,7 @@ export default function StoreSearch() {
     <div className="store-search-wrap" onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false); }}
       onKeyDown={event => { if (event.key === 'Escape') setOpen(false); }}>
       <form action="/shop" role="search" className="store-search">
-        <input name="search" autoComplete="off" aria-label="Search plants and garden essentials" placeholder="Search plants, pots, seeds…"
+        <input name="search" autoComplete="off" aria-label="Search plants and garden essentials" placeholder="Search plants, pots and more…"
           value={value} onFocus={() => setOpen(true)} onChange={event => { setValue(event.target.value); setOpen(true); }} />
         <button aria-label="Search"><Search size={20} /></button>
       </form>

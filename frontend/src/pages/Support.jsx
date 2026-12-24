@@ -7,7 +7,7 @@ const topics = {
   general: 'General question',
   order: 'Order support',
   returns: 'Returns and replacements',
-  gifting: 'Corporate gifting',
+  gifting: 'Return Gifts',
   garden: 'Garden services',
 };
 

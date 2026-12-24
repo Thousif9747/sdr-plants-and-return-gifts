@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Check, ShoppingBag } from 'lucide-react';
 import { Link } from 'react-router';
-import { Bloom } from './BotanicalMotion.jsx';
 import { ProductCard } from './DesignKit.jsx';
 import { useCart } from '../context/GuestCart.jsx';
 import { usePublicApi } from '../hooks/usePublicApi.js';
@@ -42,7 +41,6 @@ function CatalogItem({ product, preferences }) {
   return (
     <div className="catalog-tile catalog-shop-card">
       <Link to={path} aria-label={product.name}>
-        {product.category_slug === 'outdoor-plants' && <Bloom className="tile-bloom" />}
         <ProductCard product={{
           name: product.name,
           tagline: product.description || product.unit_label || product.category_name,

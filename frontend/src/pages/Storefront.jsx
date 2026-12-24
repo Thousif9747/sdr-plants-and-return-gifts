@@ -54,7 +54,7 @@ export function StoreLayout() {
         <Link to="/categories" aria-label="Browse categories" className="mobile-menu"><Menu /></Link>
         <nav aria-label="Shop departments" className="department-nav">
           <Link to="/categories">Categories</Link>
-          <Link to="/shop?collection=nursery">Plants</Link>
+          <Link to="/shop">Plants</Link>
           <Link to={shopLink('gifting')}>Return Gifts</Link>
           <Link to="/plant-care">Plant Care</Link>
           <Link to="/contact?topic=gifting">Bulk Enquiry</Link>
@@ -102,7 +102,7 @@ function StoreFooter() {
       <div className="footer-inner">
         <div className="footer-brand">
           <Link to="/" className="store-footer-brand"><Leaf size={27} aria-hidden="true" /> {client.shortName.toUpperCase()}</Link>
-          <p>Plants &amp; Return Gifts</p>
+          <p>{client.tagline}</p>
           <p>Plants, pots and return gifts for your home and functions.</p><StoreLocation />
         </div>
         <nav aria-label="Shop footer links">
@@ -207,8 +207,8 @@ export function StoreHome() {
         </div>
       </section>
       <section className="store-section">
-        <div className="section-heading"><h2>Shop Plants</h2><Link to="/shop?collection=nursery">View All Plants <ArrowRight size={17} /></Link></div>
-        <HomeProductPages query="collection=nursery&display_order=home:nursery" label="Plants" />
+        <div className="section-heading"><h2>Shop Plants</h2><Link to="/shop">View All Plants <ArrowRight size={17} /></Link></div>
+        <HomeProductPages query="display_order=home:featured" label="Plants" />
       </section>
       <section className="store-section">
         <div className="sdr-enquiry-band">
@@ -227,20 +227,13 @@ export function Shop() {
   const [params, setParams] = useSearchParams();
   const categories = usePublicApi('catalog/categories/?all=true');
   const query = new URLSearchParams();
-  for (const key of ['collection', 'category', 'search', 'ordering', 'min_price', 'max_price', 'min_rating', 'in_stock', 'plant_finder', 'plant_placement', 'plant_light', 'plant_watering', 'page']) {
+  for (const key of ['category', 'search', 'ordering', 'min_price', 'max_price', 'min_rating', 'in_stock', 'plant_finder', 'plant_placement', 'plant_light', 'plant_watering', 'page']) {
     if (params.get(key)) query.set(key, params.get(key));
   }
   const state = usePublicApi(`catalog/products/?${query}`);
   const page = Number(params.get('page')) || 1;
   const finder = params.get('plant_finder') === 'true';
-  const collectionTitle = params.get('collection') === 'nursery' ? 'Nursery Collection' : '';
   const category = list(categories.data).find(item => item.slug === params.get('category'));
-  const categoryBanners = {
-    'indoor-plants': ['indoor-coral', 'Leafy favourites for bright windows, shelves and everyday spaces.'],
-    'outdoor-plants': ['balcony-hero', 'Flowering plants and greenery for balconies, patios and gardens.'],
-    'pots-planters': ['planters-teal', 'Find ceramic, glazed and terracotta pots to suit your plants.'],
-  };
-  const banner = !finder && !params.get('search') && categoryBanners[category?.slug];
 
   function setFilter(name, value) {
     const updated = new URLSearchParams(params);
@@ -271,9 +264,7 @@ export function Shop() {
 
   return (
     <section className="store-section shop-list">
-      {banner ? <div className="category-banner">
-        <h1>{category.name}</h1><p>{banner[1]}</p>
-      </div> : <h1>{params.get('search') ? `Results for “${params.get('search')}”` : finder ? room?.title || 'Plants That Match Your Space' : category?.name || collectionTitle || 'Shop Plants & Garden'}</h1>}
+      <h1>{params.get('search') ? `Results for “${params.get('search')}”` : finder ? room?.title || 'Plants That Match Your Space' : category?.name || 'Shop Plants & Garden'}</h1>
       {finder && room && <p>{room.copy}</p>}
       {finder && list(state.data).length > 0 && <FinderStem answers={3} complete />}
       <p className="finder-edit"><Link to={finder ? `/compare?${query}` : "/compare"}>Compare Plants</Link></p>

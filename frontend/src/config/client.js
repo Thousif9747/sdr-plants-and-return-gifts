@@ -3,12 +3,14 @@
 export const client = {
   name: 'SDR Plants and Return Gifts',
   shortName: 'SDR Plants',
+  tagline: 'Green Gift For Every Occasion',
+  proprietor: 'S Thilak',
   domain: 'TODO_DOMAIN',
-  phone: 'TODO_PHONE',
-  whatsapp: 'TODO_WHATSAPP',
+  phone: '9019039530',
+  whatsapp: '919019039530',
   email: 'TODO_EMAIL',
-  address: 'TODO_ADDRESS',
-  mapsUrl: 'TODO_GOOGLE_MAPS_LINK',
+  address: 'Geratiganabele, Samandur Post, Hosur Main Road, Anekal-562106',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Geratiganabele%2C+Samandur+Post%2C+Hosur+Main+Road%2C+Anekal+562106',
   deliveryArea: 'TODO_DELIVERY_AREA',
   paymentMode: 'TODO_PAYMENT_MODE',
 };

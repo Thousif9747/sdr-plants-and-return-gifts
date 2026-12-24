@@ -16,7 +16,6 @@ export async function previewResponse(path) {
     const search = (query.get('search') ?? '').toLowerCase();
     const price = product => Number(product.cheapest_variant?.price ?? product.base_price);
     rows = products.filter(product =>
-      (query.get('collection') !== 'nursery' || (product.slug.startsWith('client-') && !product.slug.startsWith('client-supply-'))) &&
       (!query.get('category') || product.category_slug === query.get('category') || product.additional_category_slugs?.includes(query.get('category'))) &&
       (!search || [product.name, product.category_name, product.description].some(value => value?.toLowerCase().includes(search))) &&
       (query.get('is_featured') !== 'true' || product.is_featured) &&

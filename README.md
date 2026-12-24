@@ -2,7 +2,7 @@
 
 SDR Plants is a storefront for plants and return gifts on the web and Android. The website and Android app share one React application and one Django REST API. The Android app opens the installable storefront through a Trusted Web Activity.
 
-Client details are pending and use placeholders until confirmed: `TODO_DOMAIN`, `TODO_SERVER_HOST`, `TODO_PHONE`, `TODO_WHATSAPP`, `TODO_EMAIL`, `TODO_ADDRESS`, `TODO_GOOGLE_MAPS_LINK`, `TODO_DELIVERY_AREA`, `TODO_PAYMENT_MODE`. The Android package is `com.sdrplants.app`, and the PostgreSQL database and role are `sdr_plants_db` and `sdr_plants_user`.
+Confirmed business details: phone `9019039530`, WhatsApp `919019039530`, address `Geratiganabele, Samandur Post, Hosur Main Road, Anekal-562106`. Still pending placeholders: `TODO_DOMAIN`, `TODO_SERVER_HOST`, `TODO_EMAIL`, `TODO_DELIVERY_AREA`, `TODO_PAYMENT_MODE`. The Android package is `com.sdrplants.app`, and the PostgreSQL database and role are `sdr_plants_db` and `sdr_plants_user`.
 
 ## Current source tree
 

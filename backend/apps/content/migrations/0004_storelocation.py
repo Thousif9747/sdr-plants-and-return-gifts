@@ -1,7 +1,7 @@
 from django.db import migrations, models
 
 def seed_store(apps, schema_editor):
-    apps.get_model('content', 'StoreLocation').objects.get_or_create(pk=1, defaults={'name': 'SDR Plants', 'address': 'TODO_ADDRESS', 'maps_url': 'TODO_GOOGLE_MAPS_LINK', 'phone': 'TODO_PHONE'})
+    apps.get_model('content', 'StoreLocation').objects.get_or_create(pk=1, defaults={'name': 'SDR Plants', 'address': 'Geratiganabele, Samandur Post, Hosur Main Road, Anekal-562106', 'maps_url': 'https://www.google.com/maps/search/?api=1&query=Geratiganabele%2C+Samandur+Post%2C+Hosur+Main+Road%2C+Anekal+562106', 'phone': '9019039530'})
 
 class Migration(migrations.Migration):
     dependencies = [('content', '0003_alter_article_kind')]

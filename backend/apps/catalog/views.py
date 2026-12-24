@@ -297,8 +297,8 @@ class ProductViewSet(UnpaginatedAllMixin, viewsets.ModelViewSet):
     def import_demo(self, request):
         if not settings.DEBUG:
             return Response({'detail': 'Demo imports are available in development.'}, status=status.HTTP_403_FORBIDDEN)
-        call_command('seed_demo_catalog')
-        return Response({'detail': 'SDR Plants demo catalog checked and missing sample records added.'})
+        call_command('import_sdr_catalog')
+        return Response({'detail': 'SDR Plants client catalog checked and missing listings added.'})
 
 
 class ProductVariantViewSet(viewsets.ModelViewSet):

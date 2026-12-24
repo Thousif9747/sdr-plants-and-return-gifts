@@ -7,16 +7,6 @@ import { usePublicApi } from '../hooks/usePublicApi.js';
 
 const entries = data => Array.isArray(data) ? data : data?.results ?? [];
 
-const gardenCategories = [
-  ['pots-planters', 'Pots & Planters'],
-  ['cactus-and-succulent', 'Cactus & Succulents'],
-  ['flowers', 'Flowers'],
-  ['lucky-plants', 'Lucky Plants'],
-  ['garden-balcony-stand', 'Garden & Balcony Stands'],
-  ['gardening-tools', 'Gardening Tools'],
-  ['seeds', 'Seeds'],
-];
-
 function GardenCategory({ slug, title }) {
   return <section className="home-garden-category">
     <div className="section-heading">
@@ -28,10 +18,11 @@ function GardenCategory({ slug, title }) {
 }
 
 export function HomeGardenCollections() {
+  const state = usePublicApi('catalog/categories/?all=true');
+  const categories = entries(state.data);
   return <section className="store-section home-garden-collections">
     <h2>Shop by Category</h2>
-    <p>Browse plants, pots and garden essentials.</p>
-    {gardenCategories.map(([slug, title]) => <GardenCategory key={slug} slug={slug} title={title} />)}
+    {categories.map(category => <GardenCategory key={category.slug} slug={category.slug} title={category.name} />)}
   </section>;
 }
 

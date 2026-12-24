@@ -9,7 +9,7 @@ import { usePublicApi } from '../hooks/usePublicApi.js';
 const money = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' });
 
 export default function PlantPairing({ plant, plantVariant }) {
-  const { data } = usePublicApi('catalog/products/?category=pots-planters&in_stock=true');
+  const { data } = usePublicApi('catalog/products/?in_stock=true');
   const { addProducts, saving, loading, awaitingCart } = useCart();
   const [selected, setSelected] = useState('');
   const [message, setMessage] = useState('');
