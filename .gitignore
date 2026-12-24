@@ -14,3 +14,4 @@ backend/private_media/
 *.pem
 *.key
 .aws/
+*.log
