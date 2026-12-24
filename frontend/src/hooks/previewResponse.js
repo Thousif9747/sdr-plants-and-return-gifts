@@ -1,9 +1,23 @@
 let snapshot;
+const baseUrl = import.meta.env.BASE_URL || '/';
+const prefixMedia = value => (
+  typeof value === 'string' && value.startsWith('/media/')
+    ? `${baseUrl.replace(/\/$/, '')}${value}`
+    : value
+);
+const prefixSnapshotUrls = value => {
+  if (Array.isArray(value)) return value.map(prefixSnapshotUrls);
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, prefixSnapshotUrls(item)]));
+  }
+  return prefixMedia(value);
+};
+
 export async function previewResponse(path) {
-  snapshot ??= fetch('/catalog-preview.json').then(response => {
+  snapshot ??= fetch(`${baseUrl}catalog-preview.json`).then(response => {
     if (!response.ok) throw new Error('Catalog snapshot unavailable');
     return response.json();
-  }).catch(error => { snapshot = undefined; throw error; });
+  }).then(prefixSnapshotUrls).catch(error => { snapshot = undefined; throw error; });
   const { categories, products, articles, announcements = [], reviews = [] } = await snapshot;
   const url = new URL(path, 'https://preview.invalid/');
   const query = url.searchParams;
