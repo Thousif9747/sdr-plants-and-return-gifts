@@ -3,14 +3,15 @@ import StoreLocation from '../components/StoreLocation.jsx';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import preview from '../catalogPreview.js';
 import { usePublicApi } from '../hooks/usePublicApi.js';
-import { ArrowRight, BookOpen, Grid2X2, Heart, House, Leaf, Menu, Phone, MessageCircle, ShoppingBag, Sprout, Truck, UserRound } from 'lucide-react';
+import { ArrowRight, Gift, Grid2X2, Heart, House, Leaf, Menu, MessageCircle, Phone, Search, ShoppingBag, Sprout, Truck, UserRound } from 'lucide-react';
+import { client, whatsappUrl } from '../config/client.js';
 import { Link, NavLink, Outlet, useLocation, useNavigate, useParams, useSearchParams } from 'react-router';
 import { accountRequest, useSession } from '../context/Session.jsx';
 import { useCart } from '../context/GuestCart.jsx';
 import { PlantCareCues, PlantSize } from '../components/PlantDetails.jsx';
-import { Bloom, FinderStem, HeadingVine } from '../components/BotanicalMotion.jsx';
 import { VariantSwatches } from '../components/VariantSwatches.jsx';
-import { AnnouncementTicker, HomeClosingSections, HomeGardenCollections } from '../components/StoreEditorial.jsx';
+import { AnnouncementTicker } from '../components/StoreEditorial.jsx';
+import { FinderStem } from '../components/BotanicalMotion.jsx';
 import PlantPairing from '../components/PlantPairing.jsx';
 import PlantConfiguration from '../components/PlantConfiguration.jsx';
 import BundleBuilder from '../components/BundleBuilder.jsx';
@@ -53,16 +54,15 @@ export function StoreLayout() {
         <Link to="/categories" aria-label="Browse categories" className="mobile-menu"><Menu /></Link>
         <nav aria-label="Shop departments" className="department-nav">
           <Link to="/categories">Categories</Link>
-          <Link to={shopLink('seeds')}>Seeds &amp; Soil</Link>
-          <Link to={shopLink('pots-planters')}>Pots &amp; Planters</Link>
-          <Link to={shopLink('gardening-tools')}>Gardening Tools</Link>
-          <Link to={shopLink('gifting')}>Gifting</Link>
+          <Link to="/shop?collection=nursery">Plants</Link>
+          <Link to={shopLink('gifting')}>Return Gifts</Link>
           <Link to="/plant-care">Plant Care</Link>
+          <Link to="/contact?topic=gifting">Bulk Enquiry</Link>
         </nav>
-        <Link to="/" className="store-brand" aria-label="RC Flora home">
-          <Leaf size={28} aria-hidden="true" />
-          <span className="brand-wordmark">RC FLORA<Bloom className="brand-bloom" /></span>
-          <small>Plants · Garden · Lifestyle</small>
+        <Link to="/" className="store-brand" aria-label="SDR Plants home">
+          <Leaf size={26} aria-hidden="true" />
+          <span className="brand-wordmark">{client.shortName.toUpperCase()}</span>
+          <small>Plants &amp; Return Gifts</small>
         </Link>
         <div className="store-actions">
           <StoreSearch />
@@ -77,8 +77,8 @@ export function StoreLayout() {
       <main id="store-main"><Outlet /></main>
       <StoreFooter />
       {pathname === '/' && (
-        <a className="home-whatsapp" href="https://wa.me/916303997066" target="_blank" rel="noopener noreferrer"
-          aria-label="Chat with RC Flora on WhatsApp (opens in a new tab)">
+        <a className="home-whatsapp" href={whatsappUrl} target="_blank" rel="noopener noreferrer"
+          aria-label="Chat with SDR Plants on WhatsApp (opens in a new tab)">
           <MessageCircle size={30} aria-hidden="true" />
           <Phone className="home-whatsapp-phone" size={13} aria-hidden="true" />
         </a>
@@ -86,10 +86,9 @@ export function StoreLayout() {
       <nav className="mobile-store-nav" aria-label="Mobile shop navigation">
         <NavLink to="/" end><House size={21} />Home</NavLink>
         <NavLink to="/categories"><Grid2X2 size={21} />Categories</NavLink>
-        <NavLink to="/plant-care"><BookOpen size={21} />Plant Care</NavLink>
-
+        <NavLink to="/shop"><Search size={21} />Search</NavLink>
         <NavLink to="/cart" className="mobile-cart-link"><ShoppingBag size={21} />Cart{count > 0 && sprout > 0 && <Sprout key={sprout} size={17} className="cart-sprout" aria-hidden="true" />}{count > 0 && <span key={count} className="mobile-cart-count cart-badge-pop" aria-label={`${count} items`}>{count}</span>}</NavLink>
-        <NavLink to="/orders"><Truck size={21} />Orders</NavLink>
+        <NavLink to="/account"><UserRound size={21} />Account</NavLink>
       </nav>
     </>
   );
@@ -102,9 +101,9 @@ function StoreFooter() {
     <footer className="store-footer">
       <div className="footer-inner">
         <div className="footer-brand">
-          <Link to="/" className="store-footer-brand"><Leaf size={27} aria-hidden="true" /> RC FLORA</Link>
-          <p>Bring Nature Home</p>
-          <p>Plants, planters and garden essentials for greener spaces.</p><StoreLocation />
+          <Link to="/" className="store-footer-brand"><Leaf size={27} aria-hidden="true" /> {client.shortName.toUpperCase()}</Link>
+          <p>Plants &amp; Return Gifts</p>
+          <p>Plants, pots and return gifts for your home and functions.</p><StoreLocation />
         </div>
         <nav aria-label="Shop footer links">
           <h2>Shop</h2>
@@ -121,7 +120,7 @@ function StoreFooter() {
           <Link to="/journal">The Journal</Link>
         </nav>
         <nav aria-label="Account and delivery links">
-          <h2>My RC Flora</h2>
+          <h2>My SDR Plants</h2>
 
           <Link to="/admin">Admin Login</Link>
           <Link to="/orders">Track My Order</Link>
@@ -137,7 +136,7 @@ function StoreFooter() {
         </nav>
       </div>
       <div className="footer-base">
-        <span>© {new Date().getFullYear()} RC Flora</span>
+        <span>© {new Date().getFullYear()} SDR Plants and Return Gifts</span>
         <button type="button" onClick={() => window.scrollTo(0, 0)}>Back to top ↑</button>
       </div>
     </footer>
@@ -148,7 +147,7 @@ function CategoryTiles({ categories, compact = false }) {
   return (
     <div className={`store-categories${compact ? ' store-categories-compact' : ''}`}>
       {compact && <Link to="/shop" className="store-category">
-        <BotanicalImage width={160} height={160} src="/images/botanical-hero-small.webp" alt="" />
+        <div className="botanical-image botanical-fallback" style={{ aspectRatio: 1 }}><Leaf size={40} strokeWidth={1} aria-hidden="true" /></div>
         <span>All</span>
       </Link>}
       {categories.map(category => (
@@ -180,28 +179,6 @@ function CatalogStatus({ state, empty }) {
   return null;
 }
 
-const roomCollections = [
-  { slug: 'windowsill', title: 'Bright Windowsill', photo: 'indoor-coral', placement: 'indoor', light: 'indirect', copy: 'For a bright spot where strong sun does not hit the leaves.' },
-  { slug: 'desk', title: 'Work Desk', photo: 'botanical-hero', placement: 'indoor', light: 'low', copy: 'Leafy companions for desks with less daylight.' },
-  { slug: 'balcony', title: 'Sunny Balcony', photo: 'balcony-hero', placement: 'balcony', light: 'direct', copy: 'Plants suited to a balcony that gets direct sun.' },
-];
-
-function GrowARoom() {
-  return (
-    <section className="store-section">
-      <div className="section-heading"><h2 className="room-heading">Grow a Room <HeadingVine /></h2></div>
-      <div className="room-collections">
-        {roomCollections.map(room => (
-          <Link key={room.slug} to={`/shop?room=${room.slug}&plant_finder=true&in_stock=true&plant_placement=${room.placement}&plant_light=${room.light}`}>
-            <img src={`/images/${room.photo}-small.webp`} alt="" loading="lazy" width="1000" height="334" />
-            <div><h3>{room.title}</h3><p>{room.copy}</p></div>
-          </Link>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 export function StoreHome() {
   const categories = usePublicApi('catalog/categories/?all=true');
 
@@ -216,72 +193,32 @@ export function StoreHome() {
         <CategoryTiles compact categories={list(categories.data).filter(category => !category.parent)} />
       </nav>
       <section className="store-section favourites">
-        <div className="section-heading"><h2>Handpicked Plants Worth Bringing Home</h2><Link to="/shop">View All Products <ArrowRight size={17} /></Link></div>
-        <HomeProductPages query="is_featured=true&display_order=home:featured" label="Handpicked plants" />
+        <div className="section-heading"><h2>Best Sellers</h2><Link to="/shop">View All Products <ArrowRight size={17} /></Link></div>
+        <HomeProductPages query="is_featured=true&display_order=home:featured" label="Best sellers" />
       </section>
       <section className="store-section">
-        <div className="section-heading">
-          <div><h2>Explore the Nursery Collection</h2><p>Browse flowering plants, leafy favourites, and bulbs for your garden.</p></div>
-          <Link to="/shop?collection=nursery">View the Collection <ArrowRight size={17} aria-hidden="true" /></Link>
-        </div>
-        <HomeProductPages query="collection=nursery&display_order=home:nursery" label="Nursery collection" />
-      </section>
-      <section className="store-section">
-        <div className="care-banner home-care">
-          <h2>Plant Care Guides</h2>
-          <p>Learn how to water, repot and care for your plants.</p>
-          <Link className="button button-cream" to="/plant-care">Learn &amp; Grow <ArrowRight size={17} /></Link>
+        <div className="section-heading"><div><h2>Return Gifts</h2><p>Set the quantity you need for functions and bulk orders.</p></div>
+          <Link to={shopLink('gifting')}>Shop Return Gifts <ArrowRight size={17} aria-hidden="true" /></Link></div>
+        <HomeProductPages query="category=gifting&in_stock=true&display_order=home:gifts" label="Return gifts" />
+        <div className="control-row">
+          <Link className="button" to={shopLink('gifting')}>Shop Return Gifts</Link>
+          <Link className="button button-outline" to="/contact?topic=gifting">Bulk Order Enquiry</Link>
+          <a className="button button-outline" href={whatsappUrl} target="_blank" rel="noopener noreferrer">Enquire on WhatsApp</a>
         </div>
       </section>
       <section className="store-section">
-        <div className="section-heading"><h2>New Arrivals</h2><Link to="/shop?ordering=-created_at&in_stock=true">Shop New Arrivals <ArrowRight size={17} /></Link></div>
-        <HomeProductPages query="display_order=home:new&in_stock=true" label="New arrivals" />
+        <div className="section-heading"><h2>Shop Plants</h2><Link to="/shop?collection=nursery">View All Plants <ArrowRight size={17} /></Link></div>
+        <HomeProductPages query="collection=nursery&display_order=home:nursery" label="Plants" />
       </section>
       <section className="store-section">
-        <div className="finder-banner">
-          <div><h2>Find Your Perfect Plant</h2><p>Match a plant to your space, light and watering routine.</p></div>
-          <Link className="button button-cream" to="/plant-finder">Start Plant Finder <ArrowRight size={17} /></Link>
-        </div>
-      </section>
-      <section className="store-section">
-        <div className="section-heading"><h2>Bring More Green Indoors</h2><Link to={shopLink('indoor-plants')}>Shop Indoor Plants <ArrowRight size={17} /></Link></div>
-        <HomeProductPages query="category=indoor-plants&in_stock=true&display_order=home:indoor" label="Indoor plants" />
-      </section>
-      <section className="store-section">
-        <div className="section-heading"><h2>Make Your Balcony Bloom</h2><Link to={shopLink('outdoor-plants')}>Shop Outdoor Plants <ArrowRight size={17} /></Link></div>
-        <HomeProductPages query="category=outdoor-plants&in_stock=true&display_order=home:outdoor" label="Outdoor plants" />
-      </section>
-      <GrowARoom />
-      <section className="store-section home-editorial">
-        <div className="editorial-photo"><img src="/images/balcony-hero-small.webp" alt="Flowering plants and terracotta pots on a sunny balcony" loading="lazy" width="1000" height="334" /></div>
-        <div><h2>Make a Garden on Your Balcony</h2><p>Find flowering plants for sunny railings, patios and small outdoor spaces.</p><Link className="button" to={shopLink('outdoor-plants')}>Shop Balcony Plants</Link></div>
-      </section>
-      <section className="store-section home-editorial editorial-gifts">
-        <div className="editorial-photo"><img src="/images/gifting-hero-small.webp" alt="A ribbon-wrapped gift box beside a leafy plant" loading="lazy" width="1000" height="334" /></div>
-        <div><h2>Botanical Gifting</h2><p>Find a thoughtful gift for someone who loves to grow.</p><Link className="button button-cream" to={shopLink('gifting')}>Explore Gifts</Link></div>
-      </section>
-      {!preview && <section className="store-section home-services">
-        <article>
-          <h2>Gifts to Shop</h2>
-          <p>Explore gifts for plant lovers, or enquire about a corporate order.</p>
-          <HomeProductPages query="category=gifting&is_available=true&display_order=home:gifts" label="Gifts" />
+        <div className="sdr-enquiry-band">
+          <div><h2>Planning a function or a bulk order?</h2><p>Send us your requirements, quantity and delivery details through the enquiry form or WhatsApp.</p></div>
           <div className="control-row">
-            <Link className="button" to={shopLink('gifting')}>Shop Gifts</Link>
-            <Link className="button button-outline" to="/contact?topic=gifting">Corporate Gifting</Link>
+            <Link className="button" to="/contact?topic=gifting">Send an Enquiry</Link>
+            <a className="button button-outline" href={whatsappUrl} target="_blank" rel="noopener noreferrer"><MessageCircle size={17} aria-hidden="true" /> WhatsApp</a>
           </div>
-        </article>
-        <article>
-          <h2>Garden Services</h2>
-          <p>Tell us what you’d like to grow on your balcony, patio or garden.</p>
-          <ul className="garden-service-list">
-            <li><Link to="/contact?topic=garden&service=balcony"><strong>Balcony &amp; Patio Gardens</strong><span>Ask about plants and planters for your outdoor space.</span></Link></li>
-            <li><Link to="/contact?topic=garden&service=repotting"><strong>Repotting &amp; Plant Care</strong><span>Ask about pot sizes, soil, and care for existing plants.</span></Link></li>
-            <li><Link to="/contact?topic=garden&service=selection"><strong>Plant Selection</strong><span>Get help choosing plants for your light and available space.</span></Link></li>
-          </ul>
-        </article>
-      </section>}
-      <HomeGardenCollections />
-      <HomeClosingSections />
+        </div>
+      </section>
     </div>
   );
 }
@@ -297,7 +234,6 @@ export function Shop() {
   const page = Number(params.get('page')) || 1;
   const finder = params.get('plant_finder') === 'true';
   const collectionTitle = params.get('collection') === 'nursery' ? 'Nursery Collection' : '';
-  const room = roomCollections.find(collection => collection.slug === params.get('room'));
   const category = list(categories.data).find(item => item.slug === params.get('category'));
   const categoryBanners = {
     'indoor-plants': ['indoor-coral', 'Leafy favourites for bright windows, shelves and everyday spaces.'],
@@ -335,7 +271,7 @@ export function Shop() {
 
   return (
     <section className="store-section shop-list">
-      {banner ? <div className="category-banner" style={{ backgroundImage: `linear-gradient(90deg, #102010e8, #10201045), url("/images/${banner[0]}-small.webp")` }}>
+      {banner ? <div className="category-banner">
         <h1>{category.name}</h1><p>{banner[1]}</p>
       </div> : <h1>{params.get('search') ? `Results for “${params.get('search')}”` : finder ? room?.title || 'Plants That Match Your Space' : category?.name || collectionTitle || 'Shop Plants & Garden'}</h1>}
       {finder && room && <p>{room.copy}</p>}
@@ -499,7 +435,8 @@ export function ProductDetails() {
         <p role="status">{confirmation}</p>
         {wishlistError && <p role="alert">{wishlistError}</p>}
         {cartError && <p role="alert">{cartError} <Link to="/cart">Open cart</Link></p>}
-        <div className="product-shopping-notes"><span><Truck size={18} /> Delivery across Karnataka</span><span><ShoppingBag size={18} /> Cash on delivery</span></div>
+        <div className="product-shopping-notes"><span><Truck size={18} /> Delivery details at checkout</span><span><ShoppingBag size={18} /> Payment options at checkout</span></div>
+        {product.category_slug === 'gifting' && <p className="sdr-bulk-note"><Gift size={18} aria-hidden="true" /> Buying for a function? Set the quantity above or <Link to="/contact?topic=gifting">send a bulk enquiry</Link> / <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">chat on WhatsApp</a>.</p>}
         <details className="product-care-details"><summary>Plant care and size details</summary><PlantCareCues product={product} /><PlantSize height={variant?.height_cm} /></details>
       </div>
     </section>

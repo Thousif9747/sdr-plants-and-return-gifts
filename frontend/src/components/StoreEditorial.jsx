@@ -1,6 +1,6 @@
 import HomeProductPages from './HomeProductPages.jsx';
 import { useState } from 'react';
-import { ArrowUpRight, Leaf, Pause, Play, Quote } from 'lucide-react';
+import { ArrowUpRight, Leaf, Pause, Play } from 'lucide-react';
 import { Link } from 'react-router';
 import preview from '../catalogPreview.js';
 import { usePublicApi } from '../hooks/usePublicApi.js';
@@ -8,13 +8,13 @@ import { usePublicApi } from '../hooks/usePublicApi.js';
 const entries = data => Array.isArray(data) ? data : data?.results ?? [];
 
 const gardenCategories = [
-  ['pots-planters', 'Give Your Plants a New Pot'],
-  ['cactus-and-succulent', 'Small Plants for Sunny Spots'],
-  ['flowers', 'Bring More Colour Into Bloom'],
-  ['lucky-plants', 'Lucky Bamboo for Your Favourite Corner'],
-  ['garden-balcony-stand', 'Make Room for More Green'],
-  ['gardening-tools', 'Tools for Every Growing Season'],
-  ['seeds', 'Good Growth Starts Here'],
+  ['pots-planters', 'Pots & Planters'],
+  ['cactus-and-succulent', 'Cactus & Succulents'],
+  ['flowers', 'Flowers'],
+  ['lucky-plants', 'Lucky Plants'],
+  ['garden-balcony-stand', 'Garden & Balcony Stands'],
+  ['gardening-tools', 'Gardening Tools'],
+  ['seeds', 'Seeds'],
 ];
 
 function GardenCategory({ slug, title }) {
@@ -29,8 +29,8 @@ function GardenCategory({ slug, title }) {
 
 export function HomeGardenCollections() {
   return <section className="store-section home-garden-collections">
-    <h2>Grow the Garden You’ve Imagined</h2>
-    <p>Find your next plant, pick a pot, and get the tools to help it thrive.</p>
+    <h2>Shop by Category</h2>
+    <p>Browse plants, pots and garden essentials.</p>
     {gardenCategories.map(([slug, title]) => <GardenCategory key={slug} slug={slug} title={title} />)}
   </section>;
 }
@@ -39,7 +39,7 @@ export function AnnouncementTicker() {
   const { data } = usePublicApi('announcements/active/');
   const [paused, setPaused] = useState(false);
   const announcements = entries(data);
-  if (!announcements.length) return <div className="store-top"><Leaf size={15} aria-hidden="true" />{preview ? 'Catalog demo · Browse and try the cart' : 'Bring Nature Home'}</div>;
+  if (!announcements.length) return <div className="store-top"><Leaf size={15} aria-hidden="true" />{preview ? 'Catalog demo · Browse and try the cart' : 'SDR Plants and Return Gifts'}</div>;
 
   return (
     <section className={`announcement-ticker ${paused ? 'ticker-paused' : ''}`} aria-label="Store announcements">
@@ -57,14 +57,8 @@ export function AnnouncementTicker() {
 }
 
 export function HomeClosingSections() {
-  const features = usePublicApi('content/articles/?kind=feature');
-  const stories = usePublicApi('content/articles/?kind=founder');
-  const reviews = usePublicApi('catalog/reviews/');
   const ads = usePublicApi(preview ? '' : 'catalog/ad-banners/');
   const offers = usePublicApi(preview ? '' : 'catalog/offers/?is_homepage_banner=true');
-  const feature = entries(features.data)[0];
-  const story = entries(stories.data)[0];
-  const customerReviews = entries(reviews.data).slice(0, 4);
   const banners = [
     ...entries(ads.data).map(banner => ({ ...banner, text: banner.title })),
     ...entries(offers.data).filter(offer =>
@@ -78,44 +72,16 @@ export function HomeClosingSections() {
       {banners.length > 0 && <section className="store-section">
         <div className="section-heading"><h2>Offers &amp; Announcements</h2></div>
         <div className="admin-management">{banners.map(banner => {
-          const picture = <img src={banner.image_url} alt={banner.text || 'RC Flora promotion'} loading="lazy"
+          const picture = <img src={banner.image_url} alt={banner.text || 'SDR Plants promotion'} loading="lazy"
             className="w-full rounded-lg aspect-video object-cover" style={{ objectPosition: banner.object_position }} />;
           return /^https?:\/\//i.test(banner.link_url)
             ? <a href={banner.link_url} key={banner.id}>{picture}</a>
             : <div key={banner.id}>{picture}</div>;
         })}</div>
       </section>}
-      <section className="store-section combo-collection">
-        <div className="section-heading"><div><h2>Plant Bundle Offers</h2><p>Pick four plants for your bundle or browse ready-made sets.</p></div><Link to="/shop?category=combos">Browse Combos <ArrowUpRight size={16} aria-hidden="true" /></Link></div>
-        <HomeProductPages query="category=combos&in_stock=true&display_order=home:combos" label="Plant bundles" />
-      </section>
-      <section className="store-section flora-editorial">
-        <div className="flora-editorial-copy">
-          <h2>{feature?.title || 'Make Space for Something Green'}</h2>
-          <p>{feature?.summary || 'A bright windowsill, a quiet desk or a sunny balcony can be the start of a garden.'}</p>
-          <Link className="button button-cream" to={feature ? `/articles/${feature.slug}` : '/plant-finder'}>{feature ? 'Read More' : 'Find Your Plant'}</Link>
-        </div>
-        <img src={feature?.cover || '/images/balcony-hero-small.webp'} alt={feature?.cover_alt || ''} loading="lazy" width={850} height={430} />
-      </section>
-      <section className="store-section founder-editorial">
-        {story?.cover && <img src={story.cover} alt={story.cover_alt || ''} loading="lazy" width={700} height={450} />}
-        <div>
-          <h2>{story?.title || 'Our Founder’s Story'}</h2>
-          {story ? <><p>{story.summary}</p><Link className="button button-outline" to={`/articles/${story.slug}`}>Read Our Story</Link></> :
-            <p>The RC Flora founder’s story will be shared here once it’s ready.</p>}
-        </div>
-      </section>
-      <section className="store-section customer-voices">
-        <div className="section-heading"><h2>From Our Plant Community</h2></div>
-        {reviews.error ? <p>Customer reviews are temporarily unavailable.</p> : !reviews.data ? <p role="status">Loading reviews…</p> :
-          customerReviews.length ? <div className="customer-quote-grid">
-            {customerReviews.map(review => <figure key={review.id} className="customer-quote">
-              <Quote size={24} aria-hidden="true" />
-              <span aria-label={`${review.rating} out of 5 stars`}>{'★'.repeat(Math.min(5, review.rating))}</span>
-              <blockquote>{review.content}</blockquote>
-              <figcaption>{review.user_name}</figcaption>
-            </figure>)}
-          </div> : <p>Customer reviews will appear here after approval.</p>}
+      <section className="store-section">
+        <div className="section-heading"><div><h2>Return Gifts</h2><p>Choose return gifts and set the quantity you need for your function.</p></div><Link to="/shop?category=gifting">Shop Return Gifts <ArrowUpRight size={16} aria-hidden="true" /></Link></div>
+        <HomeProductPages query="category=gifting&in_stock=true&display_order=home:gifts" label="Return gifts" />
       </section>
     </>
   );

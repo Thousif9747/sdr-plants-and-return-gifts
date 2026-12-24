@@ -6,7 +6,7 @@ function values(options, field) {
 }
 
 const money = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 });
-const finishPhotos = { 'Forest Green': '/images/ribbed-forest.webp', Ivory: '/images/ribbed-ivory.webp' };
+const finishPhotos = {};
 
 export default function PlantConfiguration({ variants, selected, onSelect }) {
   const styles = variants.filter(option => option.plant_size === selected.plant_size);

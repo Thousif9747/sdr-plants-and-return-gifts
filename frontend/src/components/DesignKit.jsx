@@ -31,7 +31,7 @@ export function ProductCard({ product }) {
     <article className="card">
       <div className="product-card-photo">
         <BotanicalImage width={400} height={500} {...product.image} />
-        {discount > 0 && <div className="product-sale-label"><span>Flora specials</span><strong>{discount}% OFF</strong></div>}
+        {discount > 0 && <div className="product-sale-label"><span>Offer</span><strong>{discount}% OFF</strong></div>}
         <span className="product-photo-rating" aria-label={reviewCount > 0 && rating > 0 ? `${rating.toFixed(1)} out of 5 from ${reviewCount} reviews` : 'No reviews yet'}>
           {reviewCount > 0 && rating > 0 ? <><span aria-hidden="true">★</span> {rating.toFixed(1)} <span className="rating-divider">|</span> {reviewCount}</> : 'Be first to review'}
         </span>

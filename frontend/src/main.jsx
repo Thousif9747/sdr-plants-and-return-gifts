@@ -2,9 +2,11 @@ import { lazy, StrictMode, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Route, Routes } from 'react-router';
 import { MotionConfig } from 'framer-motion';
-import '@fontsource/cormorant-garamond/600.css';
-import '@fontsource/manrope/400.css';
-import '@fontsource/manrope/700.css';
+import '@fontsource/baloo-2/600.css';
+import '@fontsource/baloo-2/700.css';
+import '@fontsource/mukta/400.css';
+import '@fontsource/mukta/600.css';
+import '@fontsource/mukta/700.css';
 import './styles/theme.css';
 import preview from './catalogPreview.js';
 import Cart from './pages/Cart.jsx';
@@ -102,7 +104,7 @@ createRoot(document.getElementById('root')).render(
                 <Route path="bill-generator" element={<BillGenerator />} />
               </Route>}
               {!preview && <Route path="/design" element={<DesignPreview />} />}
-              <Route path="*" element={<main className="preview"><h1>Page not found</h1><a href="/">Return to RC Flora</a></main>} />
+              <Route path="*" element={<main className="preview"><h1>Page not found</h1><a href="/">Return to SDR Plants</a></main>} />
             </Routes></Suspense>
           </CartProvider>
         </SessionProvider>

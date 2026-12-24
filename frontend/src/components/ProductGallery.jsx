@@ -7,9 +7,7 @@ export default function ProductGallery({ product, variant }) {
   const [detail, setDetail] = useState(false);
   const images = [...new Set([variant?.image, product.image_url, ...(product.image_urls ?? [])].filter(Boolean))];
   const current = images[selected] ? selected : 0;
-  const planterSample = !variant?.image && variant?.planter_style === 'Ribbed Ceramic'
-    ? { 'Forest Green': '/images/ribbed-forest.webp', Ivory: '/images/ribbed-ivory.webp' }[variant.colour_name]
-    : null;
+  const planterSample = null;
 
   return (
     <div className="product-gallery" aria-label={`${product.name} photos`}>

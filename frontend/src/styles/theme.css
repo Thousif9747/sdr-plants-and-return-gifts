@@ -1,22 +1,28 @@
 @import "tailwindcss";
 
 @theme static {
-  --color-forest: #0a4d3c;
-  --color-forest-dark: #083e30;
-  --color-botanical: #285a35;
-  --color-leaf: #4f7a46;
-  --color-moss: #647f56;
-  --color-sage: #a9be9c;
-  --color-ivory: #fff6f4;
-  --color-cream: #fff0ec;
-  --color-beige: #e7d8bf;
-  --color-sand: #e4dccb;
-  --color-brass: #b89a61;
-  --color-terracotta: #b5573a;
-  --color-ink: #212326;
-  --color-stone: #6b6f66;
-  --font-sans: Manrope, system-ui, sans-serif;
-  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --color-plum: #5B1F5E;
+  --color-plum-dark: #431547;
+  --color-marigold: #F2A900;
+  --color-leaf: #2F7D4F;
+  --color-ink: #24162A;
+  --color-lilac: #F6F1F7;
+  --color-line: #DCCFDF;
+  /* Aliases for shared component styles */
+  --color-forest: #5B1F5E;
+  --color-forest-dark: #431547;
+  --color-botanical: #6E2D71;
+  --color-moss: #7B6A82;
+  --color-sage: #E6D8EA;
+  --color-ivory: #FFFFFF;
+  --color-cream: #F6F1F7;
+  --color-beige: #EADDEF;
+  --color-sand: #DCCFDF;
+  --color-brass: #F2A900;
+  --color-terracotta: #B2542A;
+  --color-stone: #685B70;
+  --font-sans: Mukta, system-ui, sans-serif;
+  --font-serif: "Baloo 2", system-ui, sans-serif;
 }
 
 html { scroll-padding-top: 6rem; }
@@ -164,7 +170,7 @@ h3 { font-size: 1.65rem; }
 .payment-review > .button { justify-self: start; }
 .store-form textarea { border: 1px solid var(--color-moss); border-radius: .75rem; padding: .75rem; }
 
-.care-banner { padding: clamp(1.5rem, 5vw, 4rem); margin-bottom: 1.5rem; border-radius: 1rem; color: var(--color-ivory); background: linear-gradient(90deg, #102010d9, #10201043), url('/images/botanical-hero-small.webp') center / cover; }
+.care-banner { padding: clamp(1.5rem, 5vw, 4rem); margin-bottom: 1.5rem; border-radius: 1rem; color: var(--color-ivory); background: linear-gradient(90deg, #102010d9, #10201043), none center / cover; }
 .care-banner h1, .article-detail h1 { font-size: clamp(2.7rem, 5vw, 4.6rem); margin-block: .65rem; }
 .article-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
 .article-list .botanical-image { aspect-ratio: 8/5; }
@@ -649,7 +655,7 @@ label.variant-swatches select { max-width: 100%; width: 100%; }
 .admin-overview h2 { font-size: clamp(1.1rem, 2.4vw, 1.55rem); }
 .admin-dashboard-heading {
   border: 1px solid #e8e1d1; border-radius: .8rem; padding: clamp(.8rem, 2vw, 1.35rem);
-  background: linear-gradient(90deg,#f2eee3 38%,#f2eee3c9 67%,#f2eee337), url('/images/botanical-hero-small.webp') right 47% / cover;
+  background: linear-gradient(90deg,#f2eee3 38%,#f2eee3c9 67%,#f2eee337), none right 47% / cover;
 }
 .admin-dashboard-heading p { font-size: .85rem; }
 .admin-overview .admin-product-search { margin: .65rem 0; font-size: .78rem; }
@@ -699,7 +705,7 @@ label.variant-swatches select { max-width: 100%; width: 100%; }
 }
 
 /* Bright storefront and persistent category browsing. */
-:root { --color-ivory: #fff6f4; --color-cream: #fff0ec; --color-sand: #dce8d6; --color-forest: #0a4d3c; --color-forest-dark: #083e30; --color-ink: #212326; }
+:root { --color-ivory: #FFFFFF; --color-cream: #F6F1F7; --color-sand: #DCCFDF; --color-forest: #5B1F5E; --color-forest-dark: #431547; --color-ink: #24162A; --color-marigold: #F2A900; }
 .store-header-home { position: relative; }
 .category-intro { padding-bottom: 0; }
 #categories { position: sticky; top: 0; z-index: 9; width: 100%; max-width: none; margin: 0; padding: .65rem clamp(1rem, 4vw, 4rem); background: #fff6f4f5; border-bottom: 1px solid #dce8d6; backdrop-filter: blur(12px); }
@@ -918,3 +924,127 @@ label.variant-swatches select { max-width: 100%; width: 100%; }
 .home-product-pagination { display: flex; align-items: center; justify-content: center; gap: .8rem; margin-top: 1rem; flex-wrap: wrap; }
 .home-product-pagination span { font-size: .8rem; }
 .home-product-pagination .button { padding: .5rem .85rem; font-size: .8rem; }
+
+
+/* ===== SDR Plants and Return Gifts design system ===== */
+:root {
+  --sdr-plum: #5B1F5E;
+  --sdr-plum-dark: #431547;
+  --sdr-marigold: #F2A900;
+  --sdr-leaf: #2F7D4F;
+  --sdr-ink: #24162A;
+  --sdr-lilac: #F6F1F7;
+  --sdr-line: #DCCFDF;
+}
+html { scroll-padding-top: 5rem; }
+body { background: #FFFFFF; color: var(--sdr-ink); font-family: "Mukta", system-ui, sans-serif; }
+h1, h2, h3, .brand, .store-brand, .store-footer-brand, .admin-brand, .admin-overview h1, .admin-overview h2 {
+  font-family: "Baloo 2", system-ui, sans-serif; font-weight: 700; line-height: 1.12;
+}
+h1 { font-size: clamp(1.9rem, 5vw, 3.4rem); margin-bottom: .85rem; }
+h2 { font-size: clamp(1.4rem, 3vw, 2.1rem); }
+h3 { font-size: 1.15rem; }
+:focus-visible { outline: 3px solid var(--sdr-marigold); outline-offset: 2px; }
+.button, .catalog-action, .store-search, .store-search-wrap .store-search,
+.store-categories-compact .store-category .botanical-image,
+.store-categories-compact .store-category .botanical-fallback,
+.card, .catalog-shop-card, .catalog-tile, .cart-item, .admin-shell .card,
+.admin-editor fieldset, .admin-product-form fieldset, .admin-product-order,
+.admin-dashboard-heading, .category-banner, .finder-banner, .care-banner,
+.editorial-photo img, .checkout-total, .payment-review, .empty-cart,
+.order-list li, .sdr-entry, .sdr-enquiry-band, .home-whatsapp,
+.hero-controls, .product-quantity button, .catalog-shop-card > .catalog-action,
+.admin-sidebar nav a, .admin-variant-photo, .admin-topbar, .admin-chart-track,
+.store-detail .plant-option-group .swatch-options button,
+.swatch-options button, .shop-controls select, .store-detail select,
+.store-form select, .store-form textarea, .field input, .catalog-filters input[type="number"],
+.admin-product-form input:not([type=checkbox]), .admin-product-form select, .admin-product-form textarea,
+.admin-order-toolbar select, .admin-order-toolbar input {
+  border-radius: 8px;
+}
+.button {
+  background: var(--sdr-plum); color: #FFFFFF; border: 1px solid var(--sdr-plum);
+  box-shadow: none; font-family: "Mukta", system-ui, sans-serif; font-weight: 700;
+}
+.button:hover { background: var(--sdr-plum-dark); }
+.button-cream, .button-outline { background: var(--sdr-marigold); color: var(--sdr-ink); border-color: var(--sdr-marigold); }
+.button-cream:hover, .button-outline:hover { background: #df9d00; }
+.card, .catalog-shop-card, .catalog-tile, .cart-item, .admin-shell .card, .admin-editor fieldset {
+  border: 1px solid var(--sdr-line); box-shadow: none; background: #FFFFFF;
+}
+.store-header, .mobile-store-nav, .admin-topbar { background: #FFFFFF; border-bottom: 1px solid var(--sdr-line); }
+.store-top, .announcement-ticker { background: var(--sdr-plum); color: #FFFFFF; }
+.store-brand, .store-footer-brand { color: var(--sdr-plum); font-size: 1.4rem; white-space: normal; }
+.store-brand small { font-size: .65rem; letter-spacing: .04em; }
+.store-footer { background: var(--sdr-plum-dark); color: #FFFFFF; }
+.store-footer-brand { color: #FFFFFF; }
+.footer-inner nav a, .footer-brand p, .footer-base { color: #F3EBF4; }
+.catalog-action { background: var(--sdr-plum); color: #FFFFFF; border-color: var(--sdr-plum); }
+.catalog-shop-card > .catalog-action { background: var(--sdr-plum); color: #FFFFFF; border-radius: 8px; }
+.store-search, .field input, .shop-controls select, .store-detail select, .store-form select, .store-form textarea { border-color: var(--sdr-line); background: #FFFFFF; }
+.section-heading a, .finder-edit, .article-cta, .detail-stock, .section-heading > a { color: var(--sdr-plum); }
+.detail-stock { color: var(--sdr-leaf); }
+.store-categories-compact .store-category .botanical-image,
+.store-categories-compact .store-category .botanical-fallback {
+  width: 68px; height: 68px; aspect-ratio: 1; border-radius: 8px; border: 1px solid var(--sdr-line);
+  margin: auto; object-fit: cover; background: var(--sdr-lilac);
+}
+.store-category .botanical-image { border-radius: 8px; }
+#categories { background: #FFFFFF; border-bottom: 1px solid var(--sdr-line); }
+.store-category { font-family: "Mukta", system-ui, sans-serif; font-weight: 600; }
+.category-banner, .finder-banner, .care-banner, .admin-dashboard-heading {
+  background: var(--sdr-plum); color: #FFFFFF; border-radius: 8px;
+}
+.admin-dashboard-heading { background: var(--sdr-lilac); color: var(--sdr-ink); border: 1px solid var(--sdr-line); }
+.care-banner { background: var(--sdr-lilac); color: var(--sdr-ink); border: 1px solid var(--sdr-line); }
+.care-banner .button-cream { background: var(--sdr-marigold); color: var(--sdr-ink); }
+.store-detail .plant-option-plant_size button[aria-pressed="true"],
+.swatch-options button[aria-pressed="true"] { background: var(--sdr-plum); color: #FFFFFF; border-color: var(--sdr-plum); }
+.admin-shell { background: #FFFFFF; }
+.admin-sidebar { background: var(--sdr-plum-dark); color: #FFFFFF; }
+.admin-sidebar nav a[aria-current="page"] { background: var(--sdr-plum); box-shadow: inset 3px 0 var(--sdr-marigold); }
+.admin-nav-group > p { color: #F2A900; }
+.admin-metrics strong, .admin-back, .admin-editor legend, .admin-product-form legend { color: var(--sdr-plum); }
+.admin-chart-track > span { background: linear-gradient(var(--sdr-marigold), var(--sdr-plum)); }
+.admin-editor-status { background: var(--sdr-lilac); color: var(--sdr-plum); border-radius: 8px; }
+.home-whatsapp { background: var(--sdr-leaf); border-radius: 8px; width: 48px; height: 48px; box-shadow: none; }
+.home-whatsapp:hover { background: #25683F; }
+.mobile-store-nav { border-top: 1px solid var(--sdr-line); }
+.mobile-store-nav a[aria-current="page"] { color: var(--sdr-plum); font-weight: 700; }
+.mobile-store-nav a[aria-current="page"]::after { background: var(--sdr-marigold); border-radius: 2px; transform: none; width: .9rem; height: 3px; top: auto; bottom: 0; left: calc(50% - .45rem); }
+.mobile-cart-count, .store-cart-link span { background: var(--sdr-marigold); color: var(--sdr-ink); border-radius: 4px; }
+
+.sdr-hero { background: var(--sdr-plum); color: #FFFFFF; border-bottom: 4px solid var(--sdr-marigold); }
+.sdr-hero-inner { width: min(100% - 2rem, 1200px); margin-inline: auto; padding-block: clamp(1.75rem, 5vw, 3.5rem); }
+.sdr-hero-eyebrow { margin: 0 0 .5rem; color: var(--sdr-marigold); font-weight: 700; font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; }
+.sdr-hero h1 { font-size: clamp(1.8rem, 4.5vw, 3.2rem); line-height: 1.12; margin-bottom: .65rem; }
+.sdr-hero-copy { max-width: 40rem; font-size: 1rem; margin: 0 0 1.2rem; }
+.sdr-entry-points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; max-width: 44rem; }
+.sdr-entry {
+  display: flex; align-items: center; gap: .75rem; min-height: 76px; padding: .85rem 1rem;
+  border: 1px solid var(--sdr-line); border-radius: 8px; color: var(--sdr-ink); background: #FFFFFF;
+  text-decoration: none; box-shadow: none;
+}
+.sdr-entry-gifts { background: var(--sdr-marigold); border-color: var(--sdr-marigold); }
+.sdr-entry:hover { filter: brightness(.96); }
+.sdr-entry span { display: grid; gap: .1rem; flex: 1; min-width: 0; }
+.sdr-entry strong { font-family: "Baloo 2", system-ui, sans-serif; font-size: 1.2rem; }
+.sdr-entry small { font-size: .8rem; }
+.sdr-enquiry-band { display: grid; gap: 1rem; align-items: center; background: var(--sdr-lilac); border: 1px solid var(--sdr-line); padding: clamp(1rem, 3vw, 2rem); border-radius: 8px; }
+.sdr-enquiry-band h2 { margin-bottom: .35rem; }
+.sdr-enquiry-band p { margin: 0; font-size: .9rem; }
+.sdr-bulk-note { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem; margin-top: .8rem; font-size: .85rem; }
+.sdr-bulk-note svg { color: var(--sdr-plum); flex: none; }
+.sdr-bulk-note a { color: var(--sdr-plum); text-decoration: underline; }
+@media (max-width: 640px) {
+  .sdr-entry-points { grid-template-columns: 1fr; }
+  .sdr-entry { min-height: 62px; padding: .65rem .8rem; }
+  .sdr-entry strong { font-size: 1.05rem; }
+  .store-home .store-products, .shop-list .store-products, .suggestions .store-products,
+  .combo-collection .store-products, .home-garden-category .store-products {
+    grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
