@@ -24,5 +24,5 @@ export function OrderTimeline({ history, status }) {
 }
 
 export function GiftCard({ note, ribbon = false }) {
-  return <figure className="gift-note-card"><Sprout size={21} aria-hidden="true" />{ribbon && <span className="gift-card-ribbon" aria-hidden="true" />}<figcaption>RC Flora · Gift Note</figcaption><p>{note}</p></figure>;
+  return <figure className="gift-note-card"><Sprout size={21} aria-hidden="true" />{ribbon && <span className="gift-card-ribbon" aria-hidden="true" />}<figcaption>SDR Plants · Gift Note</figcaption><p>{note}</p></figure>;
 }

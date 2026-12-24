@@ -49,7 +49,7 @@ export function Contact() {
 
   return (
     <section className="store-section account-page">
-      <h1>Contact RC Flora</h1><StoreLocation />
+      <h1>Contact SDR Plants</h1><StoreLocation />
       <form key={service || topic} className="store-form" onSubmit={submit}>
         <Field label="Name" name="name" id="enquiry-name" autoComplete="name" maxLength={120} required />
         <Field label="Email" name="email" id="enquiry-email" type="email" autoComplete="email" required />
@@ -72,7 +72,7 @@ export function ShippingHelp() {
     <section className="store-section account-page support-page">
       <h1>Shipping &amp; Delivery</h1>
       <h2>Check your PIN code</h2>
-      <p>Check whether RC Flora delivers to your area. Where available, you’ll see the delivery fee and estimated delivery time. Checkout confirms the fee for your order.</p>
+      <p>Check whether SDR Plants delivers to your area. Where available, you’ll see the delivery fee and estimated delivery time. Checkout confirms the fee for your order.</p>
       <Link className="button" to="/delivery-check">Check Delivery</Link>
       <h2>Follow your order</h2>
       <p>Sign in to see the latest order status and tracking history.</p>
@@ -85,7 +85,7 @@ export function ReturnsHelp() {
   return (
     <section className="store-section account-page support-page">
       <h1>Returns &amp; Replacements</h1>
-      <p>If a shipment arrives damaged or there’s a problem with an item, send the order reference and a description so the RC Flora team can review it.</p>
+      <p>If a shipment arrives damaged or there’s a problem with an item, send the order reference and a description so the SDR Plants team can review it.</p>
       <div className="control-row">
         <Link className="button" to="/claims">Track a Return Claim</Link>
         <Link className="button button-outline" to="/contact?topic=returns">Contact Returns Support</Link>

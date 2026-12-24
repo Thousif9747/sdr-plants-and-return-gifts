@@ -18,7 +18,7 @@ EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD', default='')
 EMAIL_USE_TLS = config('EMAIL_USE_TLS', default=True, cast=bool)
 DEFAULT_FROM_EMAIL = config(
     'DEFAULT_FROM_EMAIL',
-    default='RC Flora <support@example.invalid>',
+    default='SDR Plants <support@example.invalid>',
 )
 EMAIL_BACKEND = config(
     'EMAIL_BACKEND',
@@ -93,8 +93,8 @@ WSGI_APPLICATION = 'config.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': config('DB_NAME', default='rc_flora_db'),
-        'USER': config('DB_USER', default='rc_flora_user'),
+        'NAME': config('DB_NAME', default='sdr_plants_db'),
+        'USER': config('DB_USER', default='sdr_plants_user'),
         'PASSWORD': config('DB_PASSWORD', default=''),
         'HOST': config('DB_HOST', default='postgres'),
         'PORT': config('DB_PORT', default='5432'),
@@ -143,7 +143,7 @@ JOIN_API_KEY = config('JOIN_API_KEY', default='')
 TEST_OTP_ENABLED = config('TEST_OTP_ENABLED', default=False, cast=bool)
 
 # Android Play Store (Digital Asset Links)
-ANDROID_PACKAGE_NAME = config('ANDROID_PACKAGE_NAME', default='com.rcflora.app')
+ANDROID_PACKAGE_NAME = config('ANDROID_PACKAGE_NAME', default='com.sdrplants.app')
 ANDROID_SHA256_FINGERPRINT = config('ANDROID_SHA256_FINGERPRINT', default='')
 
 PRIVATE_MEDIA_ROOT = config('PRIVATE_MEDIA_ROOT', default=BASE_DIR / 'private_media')
@@ -197,7 +197,7 @@ SIMPLE_JWT = {
 }
 
 SPECTACULAR_SETTINGS = {
-    'TITLE': 'RC Flora API',
-    'DESCRIPTION': 'Premium Agricultural E-commerce Platform API',
+    'TITLE': 'SDR Plants API',
+    'DESCRIPTION': 'Storefront and administration API for SDR Plants.',
     'VERSION': '1.0.0',
 }

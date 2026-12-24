@@ -100,10 +100,10 @@ Deliver to: {order.shipping_full_name}
 Phone: {order.shipping_phone}
 Address: {_address(order)}
 
-Log in to RC Flora to track your order.
-Support: support@example.invalid
+Log in to SDR Plants to track your order.
+Support: TODO_EMAIL
 
-RC Flora
+SDR Plants
 """
 
 
@@ -118,7 +118,7 @@ def _build_html(order, status):
     )
     return f"""<!doctype html><html><body style="margin:0;background:#f4f6f1;font-family:Arial,sans-serif;color:#173524">
 <div style="max-width:680px;margin:auto;background:white">
-<div style="background:#173524;color:white;padding:28px"><b style="font-size:24px">RC Flora</b></div>
+<div style="background:#173524;color:white;padding:28px"><b style="font-size:24px">SDR Plants</b></div>
 <div style="padding:28px"><h1 style="color:#137a3e">{escape(label)}</h1><p>{escape(explanation)}</p>
 <p><b>Order:</b> {escape(order.order_number)}<br><b>Date:</b> {_order_date(order)}</p>
 <table style="width:100%;border-collapse:collapse" cellpadding="8"><tr style="background:#edf4ed"><th align="left">Item</th><th>Qty</th><th>Price</th><th>Total</th></tr>{rows}</table>
@@ -126,7 +126,7 @@ def _build_html(order, status):
 <b>CGST included:</b> {_money(order.cgst_amount)}<br><b>SGST included:</b> {_money(order.sgst_amount)}<br>
 <b>Delivery fee:</b> {_money(getattr(order, 'shipping_fee', 0))}<br><b>Total:</b> {_money(order.total_amount)}<br><b>Payment:</b> {escape(_payment_summary(order))}</p>
 <h3>Delivery address</h3><p>{escape(order.shipping_full_name)} · {escape(order.shipping_phone)}<br>{escape(_address(order))}</p>
-<p>Log in to RC Flora to track your order.</p><p>Need help? <a href="mailto:support@example.invalid">support@example.invalid</a></p>
+<p>Log in to SDR Plants to track your order.</p><p>Need help? <a href="mailto:TODO_EMAIL">TODO_EMAIL</a></p>
 </div></div></body></html>"""
 
 
@@ -138,7 +138,7 @@ def send_order_email(order, status, recipient_email=None):
     label = STATUS_LABELS.get(status, ('Order updated', ''))[0]
     try:
         email = EmailMultiAlternatives(
-            f'RC Flora — {label} — {order.order_number}',
+            f'SDR Plants — {label} — {order.order_number}',
             _build_email_body(order, status),
             settings.DEFAULT_FROM_EMAIL,
             [recipient],

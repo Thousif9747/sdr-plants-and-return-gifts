@@ -310,9 +310,9 @@ class ProductReviewSerializer(serializers.ModelSerializer):
 
     def get_user_name(self, obj):
         try:
-            return obj.user.profile.full_name or 'RC Flora customer'
+            return obj.user.profile.full_name or 'SDR Plants customer'
         except Exception:
-            return 'RC Flora customer'
+            return 'SDR Plants customer'
 
     def get_user_avatar(self, obj):
         try:

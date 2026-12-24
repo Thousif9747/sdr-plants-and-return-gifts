@@ -4,8 +4,8 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "routes": [
-    { "src": "/((?:api|media|static|django-admin)/.*)", "dest": "https://35.154.46.71/$1" },
-    { "src": "/django-admin", "dest": "https://35.154.46.71/django-admin/" },
+    { "src": "/((?:api|media|static|django-admin)/.*)", "dest": "https://TODO_NEW_SERVER_HOST.invalid/$1" },
+    { "src": "/django-admin", "dest": "https://TODO_NEW_SERVER_HOST.invalid/django-admin/" },
     { "handle": "filesystem" },
     { "src": "/.*", "dest": "/index.html" }
   ]

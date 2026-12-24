@@ -41,7 +41,7 @@ class LocalAdminLoginView(APIView):
         ):
             return Response(status=404)
         user, _ = User.objects.get_or_create(
-            email='local-admin@staff.rcflora.invalid',
+            email='local-admin@staff.sdrplants.invalid',
             defaults={'role': 'ADM', 'is_staff': True, 'is_active': True, 'password': make_password(None)},
         )
         if not user.is_active or not user.is_staff or user.role != 'ADM':

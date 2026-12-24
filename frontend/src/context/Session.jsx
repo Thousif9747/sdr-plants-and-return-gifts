@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 
 const SessionContext = createContext(null);
-const refreshKey = 'rc-flora:refresh';
+const refreshKey = 'sdr-plants:refresh';
 let accessToken = '';
 let refreshRequest;
 

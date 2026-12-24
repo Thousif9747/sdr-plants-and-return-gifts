@@ -29,7 +29,7 @@ export function ArticleList({ kind }) {
       </nav>}
       {featured && (
         <Link to={`/articles/${featured.slug}`} className="care-featured">
-          <img src={featured.cover || '/images/botanical-hero-small.webp'} alt="" loading="lazy" />
+          <img src={featured.cover} alt="" loading="lazy" />
           <div><h2>{featured.title}</h2><p>{featured.summary}</p><span>Read the guide →</span></div>
         </Link>
       )}
@@ -64,7 +64,7 @@ export function ArticleDetails() {
   if (!data) return <p className="store-section" role="status">Loading article…</p>;
   return (
     <article className="store-section article-detail">
-      <Link to={['founder', 'feature'].includes(data.kind) ? '/' : data.kind === 'policy' ? '/policies' : data.kind === 'care' ? '/plant-care' : '/journal'}>{['founder', 'feature'].includes(data.kind) ? 'Back to RC Flora' : data.kind === 'policy' ? 'Store Policies' : data.kind === 'care' ? 'Plant Care Guides' : 'The Journal'}</Link>
+      <Link to={['founder', 'feature'].includes(data.kind) ? '/' : data.kind === 'policy' ? '/policies' : data.kind === 'care' ? '/plant-care' : '/journal'}>{['founder', 'feature'].includes(data.kind) ? 'Back to SDR Plants' : data.kind === 'policy' ? 'Store Policies' : data.kind === 'care' ? 'Plant Care Guides' : 'The Journal'}</Link>
       <h1>{data.title}</h1>
       <p>{data.summary}</p>
       <time dateTime={data.published_at}>{dates.format(new Date(data.published_at))}</time>

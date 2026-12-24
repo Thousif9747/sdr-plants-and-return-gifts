@@ -34,7 +34,7 @@ class GuestOrderView(APIView):
 
     def guest_email(self, key):
         digest = salted_hmac('guest-checkout', str(key)).hexdigest()
-        return f'{digest}@guest.rcflora.invalid'
+        return f'{digest}@guest.sdrplants.invalid'
 
     def get(self, request, key):
         order = Order.objects.filter(user__email=self.guest_email(key)).first()
@@ -89,7 +89,7 @@ class GuestPaymentProofView(GuestOrderView):
 def generate_order_number():
     date_part = timezone.localdate().strftime('%Y%m%d')
     unique_part = str(uuid.uuid4().hex[:6].upper())
-    return f'RCF-{date_part}-{unique_part}'
+    return f'SDR-{date_part}-{unique_part}'
 
 
 class OrderViewSet(mixins.CreateModelMixin, viewsets.ReadOnlyModelViewSet):

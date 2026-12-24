@@ -153,7 +153,7 @@ class LoginSerializer(serializers.Serializer):
         user = None
         if username:
             user = User.objects.filter(
-                email=f'{username.lower()}@staff.rcflora.invalid', role='ADM', is_staff=True, is_active=True,
+                email=f'{username.lower()}@staff.sdrplants.invalid', role='ADM', is_staff=True, is_active=True,
             ).first()
             if user is None or not user.check_password(password):
                 raise serializers.ValidationError('Invalid username or password.')

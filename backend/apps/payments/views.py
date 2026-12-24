@@ -172,7 +172,7 @@ class PaymentViewSet(viewsets.ReadOnlyModelViewSet):
                 # === HEADER ===
                 pdf.set_font('DejaVu', 'B', 22)
                 pdf.set_text_color(pr, pg, pb)
-                pdf.cell(0, 10, 'RC Flora', align='C', ln=1)
+                pdf.cell(0, 10, 'SDR Plants', align='C', ln=1)
 
                 pdf.set_font('DejaVu', 'B', 16)
                 pdf.set_text_color(dr, dg, db)
@@ -470,7 +470,7 @@ class PaymentViewSet(viewsets.ReadOnlyModelViewSet):
 
         pdf.set_font('DejaVu', 'B', 22)
         pdf.set_text_color(pr, pg, pb)
-        pdf.cell(0, 10, 'RC Flora', align='C', ln=1)
+        pdf.cell(0, 10, 'SDR Plants', align='C', ln=1)
 
         pdf.set_font('DejaVu', 'B', 16)
         pdf.set_text_color(dr, dg, db)

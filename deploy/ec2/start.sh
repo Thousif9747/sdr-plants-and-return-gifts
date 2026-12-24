@@ -3,7 +3,7 @@ set -euo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 
 if [[ ! -f .env ]]; then
-    printf 'Create .env from env.example before starting RC Flora.\n' >&2
+    printf 'Create .env from env.example before starting SDR Plants.\n' >&2
     exit 1
 fi
 

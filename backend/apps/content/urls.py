@@ -48,7 +48,7 @@ class StoreLocationView(APIView):
 
     def get(self, request):
         store = StoreLocation.objects.first()
-        return Response(StoreLocationSerializer(store).data if store else {'name': 'RC Flora', 'address': '', 'maps_url': '', 'opening_hours': '', 'phone': ''})
+        return Response(StoreLocationSerializer(store).data if store else {'name': 'SDR Plants', 'address': 'TODO_ADDRESS', 'maps_url': 'TODO_GOOGLE_MAPS_LINK', 'opening_hours': '', 'phone': 'TODO_PHONE'})
 
     def patch(self, request):
         store, _ = StoreLocation.objects.get_or_create(pk=1)

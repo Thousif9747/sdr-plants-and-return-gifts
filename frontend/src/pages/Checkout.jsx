@@ -10,7 +10,7 @@ const label = value => value.replaceAll('_', ' ').toLowerCase();
 
 export function Checkout({ demo = false }) {
   const { user } = useSession();
-  const [guestKey] = useState(() => sessionStorage.getItem('rc-flora:checkout-key') || crypto.randomUUID());
+  const [guestKey] = useState(() => sessionStorage.getItem('sdr-plants:checkout-key') || crypto.randomUUID());
   const { items, clearCart, loading, saving, awaitingCart } = useCart();
   const navigate = useNavigate();
   const [payment, setPayment] = useState(null);
@@ -111,7 +111,7 @@ export function Checkout({ demo = false }) {
     setBusy(true);
     setError('');
     try {
-      if (!user) sessionStorage.setItem('rc-flora:checkout-key', guestKey);
+      if (!user) sessionStorage.setItem('sdr-plants:checkout-key', guestKey);
       const order = await accountRequest(user ? '/orders/' : `/orders/guest/${guestKey}/`, {
         method: 'POST',
         payload: {
@@ -122,8 +122,8 @@ export function Checkout({ demo = false }) {
       });
       clearCart();
       if (!user) {
-        sessionStorage.setItem(`rc-flora:order:${order.id}`, guestKey);
-        sessionStorage.removeItem('rc-flora:checkout-key');
+        sessionStorage.setItem(`sdr-plants:order:${order.id}`, guestKey);
+        sessionStorage.removeItem('sdr-plants:checkout-key');
       }
       navigate(`/orders/${order.id}`, { replace: true });
     } catch (error) {
@@ -199,7 +199,7 @@ export function OrderDetails() {
     let active = true;
     async function load() {
       try {
-        const guestKey = sessionStorage.getItem(`rc-flora:order:${id}`);
+        const guestKey = sessionStorage.getItem(`sdr-plants:order:${id}`);
         const order = await accountRequest(guestKey ? `/orders/guest/${guestKey}/` : `/orders/${encodeURIComponent(id)}/`);
         if (active) setState({ id, order, payment: order.payment_details || null, error: '' });
         if (user && user.role !== 'DLV' && order.payment?.id && order.payment.current_status !== 'COD') {
@@ -222,7 +222,7 @@ export function OrderDetails() {
     setUploading(true);
     setUploadError('');
     try {
-      const guestKey = sessionStorage.getItem(`rc-flora:order:${id}`);
+      const guestKey = sessionStorage.getItem(`sdr-plants:order:${id}`);
       const updatedPayment = await accountRequest(guestKey ? `/orders/guest/${guestKey}/payment-proof/` : `/payments/${payment.id}/upload_proof/`, {
         method: 'POST', payload: formData,
       });
@@ -278,7 +278,7 @@ export function OrderDetails() {
               )}
               {['INITIATED', 'REJECTED'].includes(payment.current_status) && (
                 <>
-                  {payment.upi_id && <><p>UPI ID <strong>{payment.upi_id}</strong></p><a className="button" href={`upi://pay?${new URLSearchParams({pa:payment.upi_id,pn:'RC Flora',am:String(order.total_amount),cu:'INR',tn:order.order_number})}`}>Pay using a UPI app</a></>}
+                  {payment.upi_id && <><p>UPI ID <strong>{payment.upi_id}</strong></p><a className="button" href={`upi://pay?${new URLSearchParams({pa:payment.upi_id,pn:'SDR Plants',am:String(order.total_amount),cu:'INR',tn:order.order_number})}`}>Pay using a UPI app</a></>}
                   {payment.payment_details && <p className="payment-instructions">{payment.payment_details}</p>}
                   {payment.qr_code_image && <img src={payment.qr_code_image} alt="UPI payment QR code" width={200} />}
                 </>

@@ -35,11 +35,11 @@ export function AdminProducts() {
     setParams(value ? { search: value } : {});
   }
   return <section className="admin-overview">
-    <div className="section-heading"><div><h1>Products</h1><p>Manage the RC Flora catalog, photos, and product options.</p></div>
+    <div className="section-heading"><div><h1>Products</h1><p>Manage the SDR Plants catalog, photos, and product options.</p></div>
       <Link className="button" to="/admin/products/new"><Plus size={18} /> Add Product</Link>
     </div>
     {import.meta.env.DEV && <button type="button" className="button button-outline" disabled={importing} onClick={async () => {
-      if (!window.confirm('Add missing RC Flora sample products to this development catalog?')) return;
+      if (!window.confirm('Add missing SDR Plants sample products to this development catalog?')) return;
       setImporting(true);
       setImportStatus(null);
       try {

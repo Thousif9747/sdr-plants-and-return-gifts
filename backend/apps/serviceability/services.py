@@ -34,7 +34,7 @@ def _nominatim_request(path, params):
     request = Request(
         f'{NOMINATIM_URL}{path}?{query}',
         headers={
-            'User-Agent': 'RCFlora/1.0 (+https://rcflora.vercel.app/contact)',
+            'User-Agent': 'SDRPlants/1.0 (+https://TODO_DOMAIN/contact)',
             'Accept': 'application/json',
             'Accept-Language': 'en',
         },
@@ -139,7 +139,7 @@ def check_postal_code_serviceability(postal_code, geocode_if_unknown=True, *, ge
             'serviceable': False,
             'postal_code': normalized,
             'code': 'NON_SERVICEABLE_AREA',
-            'message': 'Sorry, RC Flora does not currently deliver to this location.',
+            'message': 'Sorry, SDR Plants does not currently deliver to this location.',
             'area': None,
             'address': _address_payload(geocoded) if geocoded else None,
         }

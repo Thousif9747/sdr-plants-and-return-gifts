@@ -27,7 +27,7 @@ class Article(models.Model):
 
 
 class StoreLocation(models.Model):
-    name = models.CharField(max_length=120, default='RC Flora')
+    name = models.CharField(max_length=120, default='SDR Plants')
     address = models.TextField(blank=True)
     maps_url = models.URLField(blank=True)
     opening_hours = models.CharField(max_length=200, blank=True)

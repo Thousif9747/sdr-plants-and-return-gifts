@@ -1,11 +1,16 @@
 {
-  "name": "rc-flora",
+  "name": "sdr-plants",
   "private": true,
   "type": "module",
-  "scripts": {"dev": "vite", "build": "vite build", "build:demo": "node build-demo.mjs", "preview": "vite preview"},
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:demo": "node build-demo.mjs",
+    "preview": "vite preview"
+  },
   "dependencies": {
-    "@fontsource/cormorant-garamond": "^5.1.0",
-    "@fontsource/manrope": "^5.1.0",
+    "@fontsource/baloo-2": "^5.3.1",
+    "@fontsource/mukta": "^5.3.1",
     "@radix-ui/react-dialog": "^1.1.0",
     "framer-motion": "^12.0.0",
     "lucide-react": "^0.468.0",

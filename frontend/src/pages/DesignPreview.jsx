@@ -14,7 +14,7 @@ export default function DesignPreview() {
   return (
     <>
       <header className="preview-header">
-        <Link to="/design" className="brand"><Leaf aria-hidden="true" /> RC FLORA</Link>
+        <Link to="/design" className="brand"><Leaf aria-hidden="true" /> SDR PLANTS</Link>
         <nav aria-label="Design preview">
           <a href="#cards">Cards</a>
           <a href="#controls">Controls</a>
@@ -23,7 +23,7 @@ export default function DesignPreview() {
       <main>
         <section className="botanical-intro">
           <div className="preview">
-            <p className="eyebrow">Bring Nature Home</p>
+            <p className="eyebrow">Plants & Return Gifts</p>
             <h1>Greener Spaces,<br />Happier Living</h1>
             <a className="button button-cream" href="#cards">Explore the design <ArrowDown size={17} aria-hidden="true" /></a>
           </div>

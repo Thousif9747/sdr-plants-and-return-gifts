@@ -21,7 +21,7 @@ def send_otp_email(email, otp, purpose):
         'change_phone': 'Phone Number Change',
     }
     label = purpose_labels.get(purpose, 'OTP')
-    subject = f'RC Flora - {label}'
+    subject = f'SDR Plants - {label}'
     message = f'''Hello,
 
 Your {label.lower()} OTP code is: {otp}
@@ -29,7 +29,7 @@ Your {label.lower()} OTP code is: {otp}
 This code is valid for 10 minutes. If you did not request this, please ignore this email.
 
 Thank you,
-RC Flora Team'''
+SDR Plants Team'''
     
     try:
         send_mail(subject, message, settings.DEFAULT_FROM_EMAIL, [email])
@@ -48,7 +48,7 @@ def send_otp_sms(phone, otp, purpose):
         'change_phone': 'Phone Number Change',
     }
     label = purpose_labels.get(purpose, 'OTP')
-    message = f'RC Flora - {label} OTP: {otp}. Valid for 10 minutes.'
+    message = f'SDR Plants - {label} OTP: {otp}. Valid for 10 minutes.'
     logger.info(f'send_otp_sms called: phone={phone}, purpose={purpose}')
     send_sms(phone, message)
 

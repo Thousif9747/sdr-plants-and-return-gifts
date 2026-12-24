@@ -11,7 +11,7 @@ def health_check(request):
 
 @require_safe
 def assetlinks(request):
-    package_name = getattr(settings, 'ANDROID_PACKAGE_NAME', 'com.rcflora.app')
+    package_name = getattr(settings, 'ANDROID_PACKAGE_NAME', 'com.sdrplants.app')
     sha256 = getattr(settings, 'ANDROID_SHA256_FINGERPRINT', '')
     if not sha256.strip():
         return JsonResponse([], safe=False, status=404)
@@ -24,8 +24,8 @@ def assetlinks(request):
         },
     }], safe=False)
 
-admin.site.site_header = 'RC Flora administration'
-admin.site.site_title = 'RC Flora admin'
+admin.site.site_header = 'SDR Plants administration'
+admin.site.site_title = 'SDR Plants admin'
 
 urlpatterns = [
     path('django-admin/', admin.site.urls),

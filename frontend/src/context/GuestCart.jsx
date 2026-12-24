@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { accountRequest, useSession } from './Session.jsx';
 
-const storageKey = 'rc-flora:guest-cart';
+const storageKey = 'sdr-plants:guest-cart';
 const endpoint = '/commerce/cart-items/sync/';
 const CartContext = createContext(null);
 

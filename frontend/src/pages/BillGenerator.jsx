@@ -153,7 +153,7 @@ export default function BillGenerator() {
           <div className="mb-3 flex items-center justify-between px-1"><p className="text-[11px] font-bold uppercase tracking-[.16em] text-[#526259]">Live receipt preview</p><span className="flex items-center gap-1.5 text-[11px] text-emerald-700"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />Ready to print</span></div>
           <article className="receipt-paper receipt-print relative mx-auto min-h-[690px] w-full max-w-[620px] border border-[#d9d5c8] px-6 py-7 text-[#183024] sm:px-9 sm:py-9">
             <header className="flex items-start justify-between gap-5 border-b-2 border-[#153c29] pb-5">
-              <div className="flex items-center gap-3"><Leaf size={36} aria-hidden="true" /><div><h2 className="font-display text-2xl font-bold leading-none">RC Flora</h2><p className="mt-1 text-[9px] font-bold uppercase tracking-[.22em] text-[#68756d]">Bring Nature Home</p></div></div>
+              <div className="flex items-center gap-3"><Leaf size={36} aria-hidden="true" /><div><h2 className="font-display text-2xl font-bold leading-none">SDR Plants</h2><p className="mt-1 text-[9px] font-bold uppercase tracking-[.22em] text-[#68756d]">Plants & Return Gifts</p></div></div>
               <div className="text-right"><p className="font-display text-xl font-bold text-[#b57a18]">RECEIPT</p><span className="text-[10px] font-bold uppercase tracking-[.12em] text-[#68756d]">{bill.status}</span></div>
             </header>
             <div className="grid grid-cols-2 gap-6 border-b border-[#d9d5c8] py-5 text-xs">

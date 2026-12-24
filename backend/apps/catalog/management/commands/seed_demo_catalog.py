@@ -138,7 +138,7 @@ def seed_pick_four(category):
 
 
 class Command(BaseCommand):
-    help = 'Create illustrative RC Flora catalog data for a local development database.'
+    help = 'Create illustrative SDR Plants catalog data for a local development database.'
 
     @transaction.atomic
     def handle(self, *args, **options):
@@ -293,4 +293,4 @@ class Command(BaseCommand):
                 'cover': product.image.name if product and product.image else '',
                 'cover_alt': product.name if product and product.image else '',
             })
-        self.stdout.write(self.style.SUCCESS('Local RC Flora demo catalog and care guide are ready.'))
+        self.stdout.write(self.style.SUCCESS('Local SDR Plants demo catalog and care guide are ready.'))

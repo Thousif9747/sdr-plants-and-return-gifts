@@ -64,7 +64,7 @@ def attach_image(record, key):
     if record.image or not asset.is_file():
         return False
     with asset.open('rb') as file:
-        record.image.save(f'rc-flora-supply-{asset.name}', File(file), save=False)
+        record.image.save(f'sdr-plants-supply-{asset.name}', File(file), save=False)
     return True
 
 
@@ -111,7 +111,7 @@ class Command(BaseCommand):
                     created_count += 1
             product.additional_categories.add(*(categories[key] for key in row['collections'] if categories[key].pk != product.category_id))
             if attach_image(product, illustration_key(handle, source)):
-                product.description += '\n\nRC Flora illustration. Refer to the selected option for the exact size, colour, or pack count.'
+                product.description += '\n\nSDR Plants illustration. Refer to the selected option for the exact size, colour, or pack count.'
                 product.save(update_fields=['image', 'description'])
                 images_count += 1
         self.stdout.write(self.style.SUCCESS(

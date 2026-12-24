@@ -18,7 +18,7 @@ class LocalAdminLoginTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.data['user']['role'], 'ADM')
         self.assertTrue(response.data['access'])
-        self.assertFalse(User.objects.get(email='local-admin@staff.rcflora.invalid').has_usable_password())
+        self.assertFalse(User.objects.get(email='local-admin@staff.sdrplants.invalid').has_usable_password())
 
     @override_settings(DEBUG=False, LOCAL_ADMIN_LOGIN=True)
     def test_disabled_in_production(self):

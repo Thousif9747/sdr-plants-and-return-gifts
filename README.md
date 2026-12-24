@@ -1,25 +1,21 @@
-# RC Flora
+# SDR Plants and Return Gifts
 
-RC Flora is a botanical shop for the web and Android. The website and Android app will share one React application and one Django REST API. The Android app will open the installable storefront through a Trusted Web Activity.
+SDR Plants is a storefront for plants and return gifts on the web and Android. The website and Android app share one React application and one Django REST API. The Android app opens the installable storefront through a Trusted Web Activity.
+
+Client details are pending and use placeholders until confirmed: `TODO_DOMAIN`, `TODO_SERVER_HOST`, `TODO_PHONE`, `TODO_WHATSAPP`, `TODO_EMAIL`, `TODO_ADDRESS`, `TODO_GOOGLE_MAPS_LINK`, `TODO_DELIVERY_AREA`, `TODO_PAYMENT_MODE`. The Android package is `com.sdrplants.app`, and the PostgreSQL database and role are `sdr_plants_db` and `sdr_plants_user`.
 
 ## Current source tree
 
 ```text
 .
-|-- .gitignore
+|-- .env.example
 |-- README.md
+|-- backend/
+|-- deploy/ec2/
 `-- frontend/
-    |-- index.html
-    |-- package.json
-    |-- vite.config.js
-    `-- src/
-        |-- main.jsx
-        |-- components/DesignKit.jsx
-        |-- pages/DesignPreview.jsx
-        `-- styles/theme.css
 ```
 
-The workspace was empty at the start of implementation. The homepage at / and the /shop and product routes read their catalogs from Django. /design holds the shared component preview and /cart keeps a browser-local basket for guests and a Django-backed basket for signed-in customers.
+The homepage at `/`, `/shop`, and the product routes read their catalogs from Django. `/design` holds the shared component preview and `/cart` keeps a browser-local basket for guests and a Django-backed basket for signed-in customers.
 
 ## Run the design preview
 
@@ -37,7 +33,7 @@ React Router will separate customer, staff, and delivery partner views. Django R
 ## Milestones
 
 1. Inspect the workspace and define the architecture.
-2. Establish the shared botanical design system and design preview.
+2. Establish the shared design system and design preview.
 3. Implement the Django data models, migrations, API, authentication, and permissions.
 4. Build the management dashboard and operational workflows.
 5. Connect the responsive storefront to the API.
@@ -49,9 +45,9 @@ React Router will separate customer, staff, and delivery partner views. Django R
 
 ## Backend source
 
-The backend starts from RJ Agri Mart commit 6edf896. The local reference checkout is ignored. The RC Flora backend includes the inherited account, catalog, cart, wishlist, order, payment, refund, notification, serviceability, and announcement modules. Start with a clean RC Flora database and configure service accounts and sender addresses for RC Flora.
+The Django REST backend provides account, catalog, cart, wishlist, order, payment, refund, notification, serviceability, announcement, enquiry, and store content modules. Start with a fresh `sdr_plants_db` database and configure service accounts and the sender address (`SDR Plants <support@example.invalid>` by default).
 
-The inherited admin storefront, Android signing files, catalog export, environment files, and production configuration values have not been imported. Nursery-specific catalog and checkout rules require additional implementation and verification.
+Staff accounts use `@staff.sdrplants.invalid` and guest checkout accounts use `@guest.sdrplants.invalid`. Set `ANDROID_SHA256_FINGERPRINT` to serve Digital Asset Links for `com.sdrplants.app` at `/.well-known/assetlinks.json`.
 
 ## Run the local backend
 
@@ -76,18 +72,20 @@ Payment proofs and receipts are stored under backend/private_media by default. S
 
 Customers can open a delivered order and choose Request or Track a Return. Staff can approve, reject with a reason, or record resolution from /admin/claims. Recording resolution tracks work handled by staff and does not transfer money or restock damaged items.
 
-## Karnataka delivery PIN directory
+## Delivery area and PIN directory
 
-The bundled Karnataka PIN directory is a subset of the Department of Posts All India Pincode Directory on data.gov.in (GODL-India), obtained from the dropdevrahul/pincodes-india CSV mirror. It includes one representative post office and district per PIN. Django admin PIN entries take precedence for local eligibility overrides, fees, and estimates.
+The delivery area is pending (`TODO_DELIVERY_AREA`). The bundled PIN directory currently assumes Karnataka and is flagged pending the confirmed delivery area; `backend/apps/serviceability/services.py` and `backend/apps/serviceability/karnataka_pins.csv` need review before enabling serviceability. The directory is a subset of the Department of Posts All India Pincode Directory on data.gov.in (GODL-India), obtained from the dropdevrahul/pincodes-india CSV mirror, with one representative post office and district per PIN. Django admin PIN entries take precedence for local eligibility overrides, fees, and estimates.
 
 ## Catalog data
 
-The repository includes the public catalog snapshot and images in
-`frontend/catalog-demo/`. Run `npm ci` and `npm run build:demo` from
-`frontend/` for a self-contained storefront preview.
+The repository includes a bundled catalog snapshot and images in `frontend/catalog-demo/` and `deploy/ec2/catalog-seed.json`. These still contain placeholder content and need to be replaced with SDR Plants catalog data before deployment.
 
 For a fresh Django database, run migrations, copy the contents of
 `frontend/catalog-demo/media/` to the configured public media root,
 then run `python manage.py loaddata ../deploy/ec2/catalog-seed.json`
 from `backend/`. The fixture includes the catalog, options, stock,
 and public storefront content. Create production staff accounts separately.
+
+## Deploy to EC2
+
+See `deploy/ec2/README.md` for the server setup and startup steps. Set `PUBLIC_HOST=TODO_SERVER_HOST` and `CHECKOUT_PAYMENT_METHOD=TODO_PAYMENT_MODE` in `deploy/ec2/env.example` (and copy it to `.env` on the server) along with fresh secrets. To package a release from the repository root, point `SDR_PLANTS_RELEASE_FRONTEND` at the full Vite build and run `python backend/manage.py build_release`, which writes `SDR-Plants-EC2-Release.zip`.

@@ -19,9 +19,9 @@ from apps.serviceability.models import ServiceablePostalCode
 
 root = Path.cwd()
 deploy = root / 'deploy' / 'ec2'
-frontend = root / os.environ.get('RC_FLORA_RELEASE_FRONTEND', '.test-tmp/ec2-storefront')
+frontend = root / os.environ.get('SDR_PLANTS_RELEASE_FRONTEND', '.test-tmp/ec2-storefront')
 backend = root / 'backend'
-output = root / 'RC-Flora-EC2-Release.zip'
+output = root / 'SDR-Plants-EC2-Release.zip'
 pending = output.with_suffix('.tmp')
 assert (frontend / 'index.html').is_file()
 assert not (frontend / 'catalog-preview.json').exists(), 'Build the full application, not the Netlify demo.'

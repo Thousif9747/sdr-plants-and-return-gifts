@@ -17,7 +17,7 @@ class ManualPaymentTests(TestCase):
         owner = User.objects.create_user(email='payment-owner@example.com')
         other = User.objects.create_user(email='payment-other@example.com')
         admin = User.objects.create_user(email='payment-admin@example.com', role='ADM')
-        order = Order.objects.create(user=owner, order_number='RCF-PROOF-TEST', subtotal=299, total_amount=299)
+        order = Order.objects.create(user=owner, order_number='SDR-PROOF-TEST', subtotal=299, total_amount=299)
         payment = Payment.objects.create(order=order, expected_amount=299, qr_reference='TEST-PROOF', expires_at=timezone.now())
         client = APIClient()
         image = BytesIO()

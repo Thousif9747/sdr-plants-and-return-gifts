@@ -298,7 +298,7 @@ class ProductViewSet(UnpaginatedAllMixin, viewsets.ModelViewSet):
         if not settings.DEBUG:
             return Response({'detail': 'Demo imports are available in development.'}, status=status.HTTP_403_FORBIDDEN)
         call_command('seed_demo_catalog')
-        return Response({'detail': 'RC Flora demo catalog checked and missing sample records added.'})
+        return Response({'detail': 'SDR Plants demo catalog checked and missing sample records added.'})
 
 
 class ProductVariantViewSet(viewsets.ModelViewSet):

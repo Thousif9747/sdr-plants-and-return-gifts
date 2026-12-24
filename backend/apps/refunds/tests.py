@@ -10,7 +10,7 @@ class ClaimWorkflowTests(TestCase):
         owner = User.objects.create_user(email='claims-owner@example.com')
         other = User.objects.create_user(email='claims-other@example.com')
         staff = User.objects.create_user(email='claims-staff@example.com', role='ADM')
-        order = Order.objects.create(user=owner, order_number='RCF-CLAIM', subtotal=299, total_amount=299)
+        order = Order.objects.create(user=owner, order_number='SDR-CLAIM', subtotal=299, total_amount=299)
         payload = {'order': order.pk, 'claim_type': 'replacement', 'reason': 'The pot arrived broken.'}
         client = APIClient()
         endpoint = '/api/refunds/'
@@ -51,7 +51,7 @@ class ClaimWorkflowTests(TestCase):
         other = User.objects.create_user(email='photo-other@example.com')
         staff = User.objects.create_user(email='photo-staff@example.com', role='ADM')
         order = Order.objects.create(
-            user=owner, order_number='RCF-CLAIM-PHOTO', current_status='DELIVERED',
+            user=owner, order_number='SDR-CLAIM-PHOTO', current_status='DELIVERED',
             subtotal=299, total_amount=299,
         )
         client = APIClient()

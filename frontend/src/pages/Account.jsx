@@ -83,7 +83,7 @@ export function Orders() {
   useEffect(() => {
     let active = true;
     const request = user ? accountRequest('/orders/') : Promise.all(
-      Object.keys(sessionStorage).filter(key => key.startsWith('rc-flora:order:'))
+      Object.keys(sessionStorage).filter(key => key.startsWith('sdr-plants:order:'))
         .map(key => accountRequest('/orders/guest/' + sessionStorage.getItem(key) + '/')),
     );
     request

@@ -42,11 +42,11 @@ class EmailContentTests(TestCase):
         self.assertIn('2 × ₹499.00', text)
         self.assertIn('₹998.00', text)
 
-    def test_body_has_rj_brand_order_tax_shipping_and_support(self):
+    def test_body_has_sdr_brand_order_tax_shipping_and_support(self):
         body = _build_email_body(mock_order(), 'PENDING')
-        for text in ('RC Flora', 'RC Flora', 'RJ-001', '27 July 2026',
+        for text in ('SDR Plants', 'SDR Plants', 'RJ-001', '27 July 2026',
                      'CGST included', 'SGST included', 'Ravi Farmer',
-                     '12 Market Road', 'support@example.invalid'):
+                     '12 Market Road', 'TODO_EMAIL'):
             self.assertIn(text, body)
         self.assertNotIn('Grow Nest', body)
 
