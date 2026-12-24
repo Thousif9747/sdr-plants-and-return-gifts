@@ -186,7 +186,7 @@ export function StoreHome() {
     <div className="store-home">
       <HomeHero />
       <section className="store-section category-intro">
-        <div className="section-heading"><h2>Shop by Category</h2><Link to="/categories">View All Categories <ArrowRight size={17} /></Link></div>
+        <div className="section-heading"><div><span className="sdr-kicker">Explore our collections</span><h2>Shop by Category</h2></div><Link to="/categories">View All Categories <ArrowRight size={17} /></Link></div>
         <CatalogStatus state={categories} empty="Categories will appear when the catalog is published." />
       </section>
       <nav id="categories" aria-label="Shop categories">
@@ -194,10 +194,10 @@ export function StoreHome() {
       </nav>
       <section className="store-section favourites sdr-showcase">
         <div className="section-heading">
-          <div><span className="sdr-kicker">Curated for celebrations</span><h2>Return Gifts</h2><p>Thoughtful hampers for weddings, birthdays and every function. Set the quantity you need.</p></div>
-          <Link to={shopLink('gifting')}>Shop Return Gifts <ArrowRight size={17} aria-hidden="true" /></Link>
+          <div><span className="sdr-kicker">Curated for celebrations</span><h2>Return Gifts That Leave a Lasting Impression</h2><p>Thoughtfully packed hampers for weddings, birthdays, housewarmings and every function. Choose your favourites and set the quantity you need.</p></div>
+          <Link to={shopLink('gifting')}>Shop All Return Gifts <ArrowRight size={17} aria-hidden="true" /></Link>
         </div>
-        <HomeProductPages query="category=gifting" label="Return gifts" empty="Return gifts will appear here soon." />
+        <HomeProductPages query="category=gifting" pageSize={18} label="Return gifts" empty="Return gifts will appear here soon." />
         <div className="control-row">
           <Link className="button" to={shopLink('gifting')}>Browse All Gifts</Link>
           <Link className="button button-outline" to="/contact?topic=gifting">Bulk Order Enquiry</Link>
@@ -206,10 +206,17 @@ export function StoreHome() {
       </section>
       <section className="store-section sdr-showcase sdr-showcase-alt">
         <div className="section-heading">
-          <div><span className="sdr-kicker">Something for every budget</span><h2>Budget-Friendly Picks</h2><p>Simple, charming return gifts to delight your guests.</p></div>
-          <Link to="/shop?category=gifting&ordering=base_price">View All Gifts <ArrowRight size={17} aria-hidden="true" /></Link>
+          <div><span className="sdr-kicker">Something for every budget</span><h2>Lovely Gifts, Thoughtfully Priced</h2><p>Simple, charming return gifts to delight every guest without stretching your budget.</p></div>
+          <Link to="/shop?category=gifting&ordering=base_price">View Budget Picks <ArrowRight size={17} aria-hidden="true" /></Link>
         </div>
-        <HomeProductPages query="category=gifting&ordering=base_price" label="Budget-friendly return gifts" empty="Return gifts will appear here soon." />
+        <HomeProductPages query="category=gifting&ordering=base_price" pageSize={6} label="Budget-friendly return gifts" empty="Return gifts will appear here soon." />
+      </section>
+      <section className="store-section sdr-showcase">
+        <div className="section-heading">
+          <div><span className="sdr-kicker">Make it memorable</span><h2>Statement Hampers for Big Occasions</h2><p>Elevated gift boxes and curated hampers when you want to make your celebration truly special.</p></div>
+          <Link to="/shop?category=gifting&ordering=-base_price">View Premium Gifts <ArrowRight size={17} aria-hidden="true" /></Link>
+        </div>
+        <HomeProductPages query="category=gifting&ordering=-base_price" pageSize={6} label="Premium return gifts" empty="Return gifts will appear here soon." />
       </section>
       <section className="store-section">
         <div className="sdr-enquiry-band">

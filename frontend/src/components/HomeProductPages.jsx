@@ -2,25 +2,24 @@ import { useRef, useState } from 'react';
 import { usePublicApi } from '../hooks/usePublicApi.js';
 import { CatalogProducts } from './ProductSuggestions.jsx';
 
-const PAGE_SIZE = 6;
-// Public catalog pages contain 20 products. A six-item page may cross that boundary.
+// Public catalog pages contain 20 products. A local page may cross that boundary.
 const API_PAGE_SIZE = 20;
 const rows = data => Array.isArray(data) ? data : data?.results ?? [];
 
-export default function HomeProductPages({ query, label, empty = 'Products will appear here when available.' }) {
+export default function HomeProductPages({ query, label, pageSize = 6, empty = 'Products will appear here when available.' }) {
   const [page, setPage] = useState(1);
   const container = useRef(null);
-  const offset = (page - 1) * PAGE_SIZE;
+  const offset = (page - 1) * pageSize;
   const apiPage = Math.floor(offset / API_PAGE_SIZE) + 1;
   const start = offset % API_PAGE_SIZE;
   const first = usePublicApi(`catalog/products/?${query}&page=${apiPage}`);
   const total = first.data?.count ?? rows(first.data).length;
-  const crossesBoundary = start + PAGE_SIZE > API_PAGE_SIZE && apiPage * API_PAGE_SIZE < total;
+  const crossesBoundary = start + pageSize > API_PAGE_SIZE && apiPage * API_PAGE_SIZE < total;
   const second = usePublicApi(crossesBoundary ? `catalog/products/?${query}&page=${apiPage + 1}` : '');
   const loading = !first.error && (!first.data || (crossesBoundary && !second.data && !second.error));
   const error = first.error || (crossesBoundary && second.error);
-  const products = [...rows(first.data).slice(start), ...(crossesBoundary ? rows(second.data) : [])].slice(0, PAGE_SIZE);
-  const pages = Math.ceil(total / PAGE_SIZE);
+  const products = [...rows(first.data).slice(start), ...(crossesBoundary ? rows(second.data) : [])].slice(0, pageSize);
+  const pages = Math.ceil(total / pageSize);
   function change(next) {
     container.current?.closest('section')?.scrollIntoView({block:'start', behavior:'instant'});
     setPage(next);
