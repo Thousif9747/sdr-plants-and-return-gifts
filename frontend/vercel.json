@@ -1,11 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
-  "buildCommand": "npm run build",
+  "buildCommand": "npm run build:demo",
   "outputDirectory": "dist",
   "routes": [
-    { "src": "/((?:api|media|static|django-admin)/.*)", "dest": "https://TODO_NEW_SERVER_HOST.invalid/$1" },
-    { "src": "/django-admin", "dest": "https://TODO_NEW_SERVER_HOST.invalid/django-admin/" },
     { "handle": "filesystem" },
     { "src": "/.*", "dest": "/index.html" }
   ]
