@@ -1128,3 +1128,11 @@ h3 { font-size: 1.4rem; }
 }
 .store-categories-compact .store-category span { justify-content: center; font-size: .78rem; line-height: 1.2; margin: 0; }
 .store-categories-compact .store-category span svg { display: none; }
+
+/* Slightly shorter product cards */
+.catalog-shop-card .product-card-photo { aspect-ratio: 1 / .9; }
+.catalog-shop-card .card-copy { padding: .6rem .65rem 2.85rem; }
+.catalog-shop-card .card-copy h3 { font-size: .98rem; min-height: 0; line-height: 1.2; }
+.catalog-shop-card .card-copy p { font-size: .68rem; line-height: 1.35; min-height: 0; margin: .3rem 0; }
+.catalog-shop-card > .catalog-action { bottom: .5rem; left: .5rem; right: .5rem; min-height: 30px; font-size: .68rem; }
+.catalog-shop-card .product-photo-rating { font-size: .55rem; bottom: .3rem; left: .3rem; }
