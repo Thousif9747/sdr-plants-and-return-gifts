@@ -4,6 +4,7 @@ import { GiftCard, OrderTimeline } from '../components/OrderGestures.jsx';
 import { Button, Field } from '../components/DesignKit.jsx';
 import { useCart } from '../context/GuestCart.jsx';
 import { accountRequest, useSession } from '../context/Session.jsx';
+import { client } from '../config/client.js';
 
 const money = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' });
 const label = value => value.replaceAll('_', ' ').toLowerCase();
@@ -26,6 +27,7 @@ export function Checkout({ demo = false }) {
   const [configError, setConfigError] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [demoOrder, setDemoOrder] = useState(null);
 
   useEffect(() => {
     if (demo) return undefined;
@@ -107,7 +109,18 @@ export function Checkout({ demo = false }) {
 
   async function submit(event) {
     event.preventDefault();
-    if (demo || !available || !quote?.serviceable || busy || saving || awaitingCart || !items.length) return;
+    if (demo) {
+      const form = Object.fromEntries(new FormData(event.currentTarget));
+      setDemoOrder({
+        reference: `SDR-DEMO-${Math.floor(100000 + Math.random() * 900000)}`,
+        name: form.shipping_full_name,
+        phone: form.shipping_phone,
+        total: itemTotal,
+        lines: items.map(item => `${item.quantity} × ${item.name}`),
+      });
+      return;
+    }
+    if (!available || !quote?.serviceable || busy || saving || awaitingCart || !items.length) return;
     setBusy(true);
     setError('');
     try {
@@ -136,8 +149,19 @@ export function Checkout({ demo = false }) {
   return (
     <section className="store-section account-page">
       <h1>Checkout</h1>
-      {demo && <p role="note">Checkout preview only. Use sample details to try the form. Order placement and location lookup require the store backend.</p>}
-      {loading ? <p role="status">Loading your cart…</p> : awaitingCart ? <p><Link to="/cart">Return to your cart to retry syncing.</Link></p> : !items.length ? <p>Your cart is empty. <Link to="/shop">Browse plants</Link></p> : (
+      {demo && !demoOrder && <p role="note">Checkout preview only. To confirm a real order, send your details to SDR Plants on WhatsApp.</p>}
+      {demo && demoOrder ? (
+        <div className="store-form">
+          <h2>Demo order preview</h2>
+          <p>Reference {demoOrder.reference} · {money.format(demoOrder.total)}</p>
+          <ul className="checkout-items">{demoOrder.lines.map(line => <li key={line}>{line}</li>)}</ul>
+          <p>This is a preview — no payment was taken. Send the order details on WhatsApp to confirm with SDR Plants.</p>
+          <a className="button" href={`https://wa.me/${client.whatsapp}?text=${encodeURIComponent(
+            `Hello SDR Plants, I would like to place an order (${demoOrder.reference}):\n${demoOrder.lines.join('\n')}\nTotal: ${money.format(demoOrder.total)}\nName: ${demoOrder.name || ''}\nPhone: ${demoOrder.phone || ''}`
+          )}`} target="_blank" rel="noopener noreferrer">Send Order on WhatsApp</a>
+          <Button className="button-outline" onClick={() => { clearCart(); setDemoOrder(null); }}>Start a new demo order</Button>
+        </div>
+      ) : loading ? <p role="status">Loading your cart…</p> : awaitingCart ? <p><Link to="/cart">Return to your cart to retry syncing.</Link></p> : !items.length ? <p>Your cart is empty. <Link to="/shop">Browse plants</Link></p> : (
         <form className="store-form" onSubmit={submit}>
           <h2>Review your items</h2>
           <ul className="checkout-items">{items.map(item => <li key={item.id}><strong>{item.quantity} × {item.name}</strong>{item.categorySlug === 'gifting' && <span>Minimum 25 pieces</span>}{item.giftCustomization?.packaging && <small>Packaging: {item.giftCustomization.packaging.replaceAll('_', ' ')} · Ribbon: {item.giftCustomization.ribbon}{item.giftCustomization.message && ` · Message: ${item.giftCustomization.message}`}</small>}</li>)}</ul>
@@ -162,6 +186,10 @@ export function Checkout({ demo = false }) {
           {quoteError && <p role="alert">{quoteError}</p>}
           {quote && <p role="status">{quote.message}{quote.serviceable && quote.area?.estimated_delivery_days != null
             ? ` Allow ${quote.area.estimated_delivery_days} days for delivery.` : ''}</p>}
+          {demo && <dl className="checkout-total">
+            <div><dt>Items</dt><dd>{money.format(itemTotal)}</dd></div>
+            <div><dt>Estimated total</dt><dd>{money.format(itemTotal)}</dd></div>
+          </dl>}
           {quote?.serviceable && (
             <dl className="checkout-total">
               <div><dt>Items</dt><dd>{money.format(itemTotal)}</dd></div>
@@ -183,7 +211,7 @@ export function Checkout({ demo = false }) {
                 <strong>{method === 'cod' ? 'Cash on Delivery' : 'UPI / QR payment'}</strong><span>{method === 'cod' ? 'Pay in cash when your order arrives.' : 'Place your order, scan the QR and upload payment proof for verification.'}</span></label>)}
             </fieldset> : <p>Payment is unavailable until the shop configures a payment method.</p>}
           {error && <p role="alert">{error}</p>}
-          <Button type="submit" disabled={!available || !quote?.serviceable || busy || saving}>{busy ? 'Placing order…' : 'Place order'}</Button>
+          <Button type="submit" disabled={!demo && (!available || !quote?.serviceable || busy || saving)}>{busy ? 'Placing order…' : demo ? 'Preview Order' : 'Place order'}</Button>
         </form>
       )}
     </section>
