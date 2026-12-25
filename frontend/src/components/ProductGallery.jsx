@@ -10,7 +10,7 @@ export default function ProductGallery({ product, variant }) {
   const planterSample = null;
 
   return (
-    <div className="product-gallery" aria-label={`${product.name} photos`}>
+    <div className={`product-gallery${product.category_slug === 'gifting' ? ' gift-photo-crop' : ''}`} aria-label={`${product.name} photos`}>
       <BotanicalImage width={600} height={750} alt={images.length > 1 ? `${product.name}, photo ${current + 1}` : product.name}
         src={images[current]} eager />
       {planterSample && (

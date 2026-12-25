@@ -2,10 +2,12 @@ from rest_framework import serializers
 from .models import CartItem, WishlistItem
 from .utils import get_best_offer
 from apps.catalog.utils import get_product_primary_image
+from .gift_customization import validate_gift_customization
 
 
 class CartItemSerializer(serializers.ModelSerializer):
     product_name = serializers.CharField(source='product.name', read_only=True)
+    category_slug = serializers.CharField(source='product.category.slug', read_only=True)
     product_slug = serializers.SlugField(source='product.slug', read_only=True)
     product_price = serializers.SerializerMethodField()
     available_stock = serializers.SerializerMethodField()
@@ -18,7 +20,7 @@ class CartItemSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = CartItem
-        fields = ['id', 'product', 'product_name', 'product_slug', 'product_price',
+        fields = ['id', 'product', 'product_name', 'product_slug', 'category_slug', 'gift_customization', 'product_price',
                   'product_image', 'quantity', 'line_total', 'offer_info', 'created_at', 'updated_at',
                   'variant', 'variant_name', 'variant_sku', 'variant_price', 'available_stock']
         read_only_fields = ['user', 'created_at']
@@ -72,14 +74,17 @@ class CartItemSerializer(serializers.ModelSerializer):
 
     def validate(self, attrs):
         request = self.context.get('request')
+        product = attrs.get('product') or getattr(self.instance, 'product', None)
+        if product is not None and ('gift_customization' in attrs or request and request.method == 'POST'):
+            attrs['gift_customization'] = validate_gift_customization(attrs.get('gift_customization', {}), product)
         if request and request.method == 'POST':
-            product = attrs.get('product')
             variant = attrs.get('variant')
             user = request.user
             existing = CartItem.objects.filter(user=user, product=product, variant=variant).first()
             if existing:
                 existing.quantity += attrs.get('quantity', 1)
-                existing.save()
+                existing.gift_customization = attrs['gift_customization']
+                existing.save(update_fields=['quantity', 'gift_customization', 'updated_at'])
                 raise serializers.ValidationError('__QTY_UPDATED__')
         return attrs
 

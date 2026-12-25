@@ -60,6 +60,7 @@ class OrderItem(models.Model):
     product_slug = models.SlugField(max_length=280)
     unit_price = models.DecimalField(max_digits=10, decimal_places=2)
     quantity = models.PositiveIntegerField()
+    gift_customization = models.JSONField(default=dict, blank=True)
     line_total = models.DecimalField(max_digits=10, decimal_places=2)
     applied_offer_id = models.UUIDField(null=True, blank=True)
     applied_offer_name = models.CharField(max_length=100, blank=True)

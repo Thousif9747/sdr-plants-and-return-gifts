@@ -67,9 +67,7 @@ export function StoreLayout() {
           <Link to="/contact?topic=gifting">Bulk Enquiry</Link>
         </nav>
         <Link to="/" className="store-brand" aria-label="SDR Plants home">
-          <Leaf size={26} aria-hidden="true" />
-          <span className="brand-wordmark">{client.shortName.toUpperCase()}</span>
-          <small>Plants &amp; Return Gifts</small>
+          <img src="/images/sdr-logo.png" alt="SDR Plants and Return Gifts" className="brand-logo" />
         </Link>
         <div className="store-actions">
           <StoreSearch />
@@ -115,7 +113,7 @@ function StoreFooter() {
     <footer className="store-footer">
       <div className="footer-inner">
         <div className="footer-brand">
-          <Link to="/" className="store-footer-brand"><Leaf size={27} aria-hidden="true" /> {client.shortName.toUpperCase()}</Link>
+          <Link to="/" className="store-footer-brand"><img src="/images/sdr-logo.png" alt="SDR Plants and Return Gifts" className="brand-logo" /></Link>
           <p>{client.tagline}</p>
           <p>Plants, pots and return gifts for your home and functions.</p><StoreLocation />
         </div>
@@ -389,6 +387,9 @@ export function ProductDetails() {
     setVariantParams(next, { replace: true, preventScrollReset: true });
   }
   const [quantity, setQuantity] = useState(1);
+  const [giftPackaging, setGiftPackaging] = useState('standard');
+  const [giftRibbon, setGiftRibbon] = useState('none');
+  const [giftMessage, setGiftMessage] = useState('');
   const [confirmation, setConfirmation] = useState('');
   const [wishlistError, setWishlistError] = useState('');
   const [saving, setSaving] = useState(false);
@@ -430,15 +431,19 @@ export function ProductDetails() {
   const price = variant?.price ?? product.base_price;
   const mrp = variant?.mrp ?? (Number(price) === Number(product.base_price) ? product.mrp : null);
   const available = product.is_available && stock > 0;
-  const purchaseQuantity = Math.min(quantity, Math.max(1, stock - inCart));
-  const addDisabled = loading || savingCart || awaitingCart || !available || stock <= inCart;
-  const addLabel = !available ? 'Out of stock' : stock <= inCart ? 'Stock limit reached' : 'Add to Cart';
+  const giftMinimum = product.category_slug === 'gifting' ? 25 : 1;
+  const purchaseQuantity = giftMinimum > 1 ? Math.max(quantity, giftMinimum) : Math.min(Math.max(quantity, 1), Math.max(1, stock - inCart));
+  const giftEnquiry = giftMinimum > 1 && purchaseQuantity > stock - inCart;
+  const addDisabled = loading || savingCart || awaitingCart || !available || giftEnquiry;
+  const addLabel = !available ? 'Out of stock' : stock - inCart < giftMinimum ? 'Enquire for 25+ pieces' : 'Add to Cart';
+  const giftCustomization = product.category_slug === 'gifting' ? { packaging: giftPackaging, ribbon: giftRibbon, message: giftMessage.trim() } : undefined;
+  const giftEnquiryLink = `/contact?${new URLSearchParams({ topic: 'gifting', product: product.name, quantity: String(purchaseQuantity), packaging: giftPackaging, ribbon: giftRibbon, message: giftMessage.trim() })}`;
   async function addToCart() {
-    if (await add(product, variant, purchaseQuantity)) setConfirmation('Added to your cart.');
+    if (await add(product, variant, purchaseQuantity, giftCustomization)) setConfirmation('Added to your cart.');
   }
 
   async function buyNow() {
-    if (await add(product, variant, purchaseQuantity)) navigate('/checkout');
+    if (await add(product, variant, purchaseQuantity, giftCustomization)) navigate('/checkout');
   }
 
   return (
@@ -480,33 +485,52 @@ export function ProductDetails() {
           {Number(mrp) > Number(price) && <del aria-label={`MRP ${money.format(mrp)}`}>{money.format(mrp)}</del>}
         </div>
         <p className="price-tax-note">Inclusive of all taxes</p>
+        {product.category_slug === 'gifting' && <fieldset className="gift-customization">
+          <legend>Make this return gift yours</legend>
+          <p>Choose a presentation style for all pieces in this order. No extra charge is added here.</p>
+          <label>Packaging
+            <select value={giftPackaging} onChange={event => setGiftPackaging(event.target.value)}>
+              <option value="standard">Standard presentation</option><option value="kraft_wrap">Kraft wrap request</option><option value="gift_box">Gift box request</option>
+            </select>
+          </label>
+          <label>Ribbon
+            <select value={giftRibbon} onChange={event => setGiftRibbon(event.target.value)}>
+              <option value="none">No ribbon</option><option value="lavender">Lavender ribbon request</option><option value="gold">Gold ribbon request</option>
+            </select>
+          </label>
+          <label>Gift message (optional)
+            <textarea value={giftMessage} onChange={event => setGiftMessage(event.target.value)} maxLength={120} rows={2} placeholder="A short message for your guests" />
+          </label>
+        </fieldset>}
         <div className="product-quantity">
-          <span>Quantity</span>
-          <button type="button" aria-label="Decrease quantity" disabled={purchaseQuantity <= 1} onClick={() => setQuantity(purchaseQuantity - 1)}>−</button>
+          <span>Quantity{giftMinimum > 1 ? ' · minimum 25' : ''}</span>
+          <button type="button" aria-label="Decrease quantity" disabled={purchaseQuantity <= giftMinimum} onClick={() => setQuantity(purchaseQuantity - 1)}>−</button>
           <output aria-live="polite">{purchaseQuantity}</output>
-          <button type="button" aria-label="Increase quantity" disabled={addDisabled || purchaseQuantity >= stock - inCart} onClick={() => setQuantity(purchaseQuantity + 1)}>+</button>
+          <button type="button" aria-label="Increase quantity" disabled={giftMinimum === 1 && (addDisabled || purchaseQuantity >= stock - inCart)} onClick={() => setQuantity(purchaseQuantity + 1)}>+</button>
         </div>
+        {giftEnquiry && <p className="gift-stock-note" role="status">Your requested quantity is above the available online stock. Send SDR Plants an enquiry for {purchaseQuantity} pieces.</p>}
         <div className="control-row">
-          <button type="button" className="button" disabled={addDisabled}
+          {!giftEnquiry && <button type="button" className="button" disabled={addDisabled}
             onClick={addToCart}>
             <ShoppingBag size={18} aria-hidden="true" />
             {addLabel}
-          </button>
-          <button type="button" className="button" disabled={addDisabled} onClick={buyNow}>Buy Now</button>
+          </button>}
+          {!giftEnquiry && <button type="button" className="button" disabled={addDisabled} onClick={buyNow}>Buy Now</button>}
           {user && !preview && <button type="button" className={`button button-outline wishlist-action ${confirmation === "Saved to your wishlist." ? "wishlist-saved" : ""}`} disabled={saving} onClick={saveProduct}><Heart size={18} aria-hidden="true" /> {confirmation === "Saved to your wishlist." ? "Saved to Wishlist" : "Save to Wishlist"}</button>}
+          {giftEnquiry && <Link className="button" to={giftEnquiryLink}>Enquire for {purchaseQuantity} pieces</Link>}
         </div>
         <p role="status">{confirmation}</p>
         {wishlistError && <p role="alert">{wishlistError}</p>}
         {cartError && <p role="alert">{cartError} <Link to="/cart">Open cart</Link></p>}
         <div className="product-shopping-notes"><span><Truck size={18} /> Delivery details at checkout</span><span><ShoppingBag size={18} /> Payment options at checkout</span></div>
-        {product.category_slug === 'gifting' && <p className="sdr-bulk-note"><Gift size={18} aria-hidden="true" /> Buying for a function? Set the quantity above or <Link to="/contact?topic=gifting">send a bulk enquiry</Link> / <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">chat on WhatsApp</a>.</p>}
+        {product.category_slug === 'gifting' && <p className="sdr-bulk-note"><Gift size={18} aria-hidden="true" /> Buying for a function? Set the quantity above or <Link to={giftEnquiryLink}>send a bulk enquiry</Link> / <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">chat on WhatsApp</a>.</p>}
         <details className="product-care-details"><summary>Plant care and size details</summary><PlantCareCues product={product} /><PlantSize height={variant?.height_cm} /></details>
       </div>
     </section>
     <div className="mobile-purchase-bar">
       <strong>{money.format(price)}</strong>
-      <button type="button" className="button button-outline" disabled={addDisabled} onClick={addToCart}><ShoppingBag size={17} aria-hidden="true" />{confirmation === 'Added to your cart.' ? 'Added to Cart' : addLabel}</button>
-      <button type="button" className="button" disabled={addDisabled} onClick={buyNow}>Buy Now</button>
+      {giftEnquiry ? <Link className="button" to={giftEnquiryLink}>Enquire for {purchaseQuantity} pieces</Link> : <><button type="button" className="button button-outline" disabled={addDisabled} onClick={addToCart}><ShoppingBag size={17} aria-hidden="true" />{confirmation === 'Added to your cart.' ? 'Added to Cart' : addLabel}</button>
+      <button type="button" className="button" disabled={addDisabled} onClick={buyNow}>Buy Now</button></>}
     </div>
     {!configured.length && product.plant_placement && variant?.pot_diameter_cm > 0 && <PlantPairing key={variant.id} plant={product} plantVariant={variant} />}
     <ProductSuggestions category={product.category_slug} exclude={[product.slug]} title="You Might Also Like" />

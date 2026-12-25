@@ -8,6 +8,7 @@ class CartItem(models.Model):
     product = models.ForeignKey('catalog.Product', on_delete=models.CASCADE)
     variant = models.ForeignKey('catalog.ProductVariant', on_delete=models.SET_NULL, null=True, blank=True, related_name='cart_items')
     quantity = models.PositiveIntegerField(default=1)
+    gift_customization = models.JSONField(default=dict, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

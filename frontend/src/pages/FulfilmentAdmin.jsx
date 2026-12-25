@@ -81,7 +81,7 @@ function FulfilmentWorkspace() {
             <p className="status-label">{order.current_status.replaceAll('_', ' ').toLowerCase()}</p>
             <p><strong>{order.shipping_full_name || order.user_name}</strong> · {order.shipping_phone || order.user_phone}</p>
             <p>{[order.shipping_address_line1,order.shipping_city,order.shipping_state,order.shipping_postal_code].filter(Boolean).join(', ')}</p>
-            <ul>{order.items.map(item => <li key={item.id}>{item.quantity} × {item.product_name}{item.variant_name && ` · ${item.variant_name}`}</li>)}</ul>
+            <ul>{order.items.map(item => <li key={item.id}>{item.quantity} × {item.product_name}{item.variant_name && ` · ${item.variant_name}`}{item.gift_customization?.packaging && <small> · Packaging: {item.gift_customization.packaging.replaceAll('_', ' ')} · Ribbon: {item.gift_customization.ribbon}{item.gift_customization.message && ` · Message: ${item.gift_customization.message}`}</small>}</li>)}</ul>
             <p><strong>₹{order.total_amount}</strong> · {cod ? 'Cash on Delivery' : 'QR payment'} · {order.payment?.current_status.replaceAll('_',' ')}</p>
             {order.current_status === 'PAYMENT_UPLOADED' && <Link className="button" to="/admin/payments">Review payment proof</Link>}
             {next.length > 0 && <form className="store-form" onSubmit={event => updateStatus(event, order)}>

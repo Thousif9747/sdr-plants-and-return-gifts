@@ -1,5 +1,5 @@
 /* Client preview: the new SDR visual direction is scoped to the homepage. */
-body:has(.store-home) {
+body:not(:has(.admin-shell)) {
   --color-forest: #26324a;
   --color-forest-dark: #202b42;
   --color-botanical: #514276;
@@ -25,6 +25,50 @@ body:has(.store-home) {
   --sdr-brass: #e5a83b;
   --sdr-ink: #26324a;
 }
+body:not(:has(.admin-shell)) .store-header,
+body:not(:has(.admin-shell)) .mobile-store-nav { background: #f7f4ec; border-color: #26324a21; }
+body:not(:has(.admin-shell)) .store-brand,
+body:not(:has(.admin-shell)) .department-nav a,
+body:not(:has(.admin-shell)) .store-cart-link { color: #26324a; }
+body:not(:has(.admin-shell)) .announcement-ticker { background: #26324a; color: #f7f4ec; }
+body:not(:has(.admin-shell)) .store-footer { background: #26324a; color: #f7f4ec; }
+body:not(:has(.admin-shell)) .store-footer a,
+body:not(:has(.admin-shell)) .store-footer p { color: #f7f4ec; }
+body:not(:has(.admin-shell)) .button,
+body:not(:has(.admin-shell)) .catalog-action { background: #26324a; border-color: #26324a; color: #f7f4ec; }
+body:not(:has(.admin-shell)) .button-outline { background: transparent; border-color: #26324a; color: #26324a; }
+body:not(:has(.admin-shell)) .button-cream { background: #e8deef; border-color: #a58dbd; color: #26324a; }
+body:not(:has(.admin-shell)) .mobile-store-nav a[aria-current="page"] { color: #665685; }
+body:not(:has(.admin-shell)) .store-brand .brand-wordmark { letter-spacing: -.025em; }
+body:not(:has(.admin-shell)) .category-banner,
+body:not(:has(.admin-shell)) .finder-banner { background-image: linear-gradient(90deg, #26324ae8, #51427670), url('/images/gifting-hero-small.webp'); }
+
+/* Brochure artwork has a printed price strip at the top. Frame gift photos from
+   the bottom so the item remains visible without the outdated printed price. */
+.gift-photo-crop .product-card-photo > .botanical-image,
+.gift-photo-crop > .botanical-image,
+.gift-photo-crop .product-thumbnails img,
+.cart-item.gift-photo-crop > .botanical-image {
+  object-fit: cover;
+  object-position: center 70%;
+}
+.product-gallery.gift-photo-crop > .botanical-image { width: 100%; aspect-ratio: 4 / 5; }
+.cart-item.gift-photo-crop > .botanical-image { width: 90px; height: 110px; }
+.catalog-shop-card .gift-minimum-label { position: absolute; z-index: 2; top: .5rem; right: .5rem; margin: 0; padding: .3rem .45rem; border-radius: 7px; background: #26324ae8; color: #fffdf8; font-size: .68rem; font-weight: 800; }
+.gift-customization { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; margin: 1rem 0; padding: 1rem; border: 1px solid #a58dbd88; border-radius: 14px; background: #f7f4ec; }
+.gift-customization legend { padding: 0 .35rem; color: #26324a; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.5rem; font-weight: 700; }
+.gift-customization p { grid-column: 1 / -1; margin: 0; font-size: .84rem; }
+.gift-customization label { display: grid; gap: .35rem; color: #26324a; font-size: .8rem; font-weight: 700; }
+.gift-customization label:last-child { grid-column: 1 / -1; }
+.gift-customization select,
+.gift-customization textarea { min-width: 0; width: 100%; min-height: 44px; padding: .55rem .7rem; border: 1px solid #26324a44; border-radius: 9px; background: #fffdf8; color: #26324a; font: inherit; font-weight: 400; }
+.gift-stock-note { padding: .75rem 1rem; border-left: 4px solid #e5a83b; background: #fff8e9; color: #26324a; }
+.gift-cart-options { font-size: .78rem; color: #514276; }
+.checkout-items { display: grid; gap: .5rem; }
+.checkout-items li { display: grid; gap: .2rem; padding: .75rem; border: 1px solid #26324a22; border-radius: 9px; background: #fffdf8; }
+.checkout-items small,
+.checkout-items span { color: #514276; font-size: .78rem; }
+@media (max-width: 640px) { .gift-customization { grid-template-columns: 1fr; } .gift-customization label:last-child { grid-column: 1; } }
 .store-home {
   --home-ink: #26324a;
   --home-lavender: #a58dbd;
@@ -35,48 +79,48 @@ body:has(.store-home) {
   background: var(--home-ivory);
 }
 
-body:has(.store-home) .store-header,
-body:has(.store-home) .mobile-store-nav {
+body:not(:has(.admin-shell)) .store-header,
+body:not(:has(.admin-shell)) .mobile-store-nav {
   background: var(--home-ivory, #f7f4ec);
   border-color: #26324a21;
 }
-body:has(.store-home) .store-brand,
-body:has(.store-home) .department-nav a,
-body:has(.store-home) .store-cart-link,
-body:has(.store-home) .mobile-store-nav a { color: #26324a; }
-body:has(.store-home) .store-search { background: #fffdf8; border-color: #26324a2b; }
-body:has(.store-home) .store-search:focus-within { border-color: #a58dbd; box-shadow: 0 0 0 3px #a58dbd33; }
-body:has(.store-home) .announcement-ticker { background: #26324a; color: #f7f4ec; }
-body:has(.store-home) .sdr-cart-toast { background: #26324a; border-color: #e5a83b; box-shadow: 0 12px 34px #26324a40; }
+body:not(:has(.admin-shell)) .store-brand,
+body:not(:has(.admin-shell)) .department-nav a,
+body:not(:has(.admin-shell)) .store-cart-link,
+body:not(:has(.admin-shell)) .mobile-store-nav a { color: #26324a; }
+body:not(:has(.admin-shell)) .store-search { background: #fffdf8; border-color: #26324a2b; }
+body:not(:has(.admin-shell)) .store-search:focus-within { border-color: #a58dbd; box-shadow: 0 0 0 3px #a58dbd33; }
+body:not(:has(.admin-shell)) .announcement-ticker { background: #26324a; color: #f7f4ec; }
+body:not(:has(.admin-shell)) .sdr-cart-toast { background: #26324a; border-color: #e5a83b; box-shadow: 0 12px 34px #26324a40; }
 
 /* Spacious, editorial navigation for the client-facing home preview. */
-body:has(.store-home) .store-header {
+body:not(:has(.admin-shell)) .store-header {
   grid-template-columns: auto minmax(0, 1fr) minmax(235px, 330px);
   gap: clamp(1rem, 2vw, 2.25rem);
   padding: .9rem clamp(1.25rem, 4vw, 4rem);
   position: sticky;
   box-shadow: 0 8px 24px #26324a0b;
 }
-body:has(.store-home) .store-brand { grid-column: 1; grid-row: 1; justify-items: start; min-width: max-content; }
-body:has(.store-home) .store-brand svg { color: #8daa8b; margin-left: .15rem; }
-body:has(.store-home) .store-brand .brand-wordmark { font-size: clamp(1.6rem, 2.25vw, 2.3rem); letter-spacing: -.025em; }
-body:has(.store-home) .store-brand small { margin-top: .27rem; color: #665685; letter-spacing: .19em; }
-body:has(.store-home) .department-nav { grid-column: 2; grid-row: 1; justify-content: center; gap: clamp(.2rem, .65vw, .8rem); font-size: .8rem; }
-body:has(.store-home) .department-nav a { padding: .65rem .7rem; border-radius: 999px; white-space: nowrap; transition: background .2s ease, color .2s ease; }
-body:has(.store-home) .department-nav a:hover,
-body:has(.store-home) .department-nav a:focus-visible { background: #e8deef; color: #3c3159; text-decoration: none; }
-body:has(.store-home) .store-actions { grid-column: 3; grid-row: 1; }
-body:has(.store-home) .store-search-wrap { width: min(100%, 17rem); }
-body:has(.store-home) .store-search { border-radius: 12px; min-height: 46px; }
-body:has(.store-home) .store-cart-link { border-radius: 12px; background: #e8deef; color: #26324a; }
-body:has(.store-home) .store-cart-link:hover { background: #d9c9e5; }
-body:has(.store-home) .store-cart-link span { background: #e5a83b; color: #26324a; }
+body:not(:has(.admin-shell)) .store-brand { grid-column: 1; grid-row: 1; justify-items: start; min-width: max-content; }
+body:not(:has(.admin-shell)) .store-brand svg { color: #8daa8b; margin-left: .15rem; }
+body:not(:has(.admin-shell)) .store-brand .brand-wordmark { font-size: clamp(1.6rem, 2.25vw, 2.3rem); letter-spacing: -.025em; }
+body:not(:has(.admin-shell)) .store-brand small { margin-top: .27rem; color: #665685; letter-spacing: .19em; }
+body:not(:has(.admin-shell)) .department-nav { grid-column: 2; grid-row: 1; justify-content: center; gap: clamp(.2rem, .65vw, .8rem); font-size: .8rem; }
+body:not(:has(.admin-shell)) .department-nav a { padding: .65rem .7rem; border-radius: 999px; white-space: nowrap; transition: background .2s ease, color .2s ease; }
+body:not(:has(.admin-shell)) .department-nav a:hover,
+body:not(:has(.admin-shell)) .department-nav a:focus-visible { background: #e8deef; color: #3c3159; text-decoration: none; }
+body:not(:has(.admin-shell)) .store-actions { grid-column: 3; grid-row: 1; }
+body:not(:has(.admin-shell)) .store-search-wrap { width: min(100%, 17rem); }
+body:not(:has(.admin-shell)) .store-search { border-radius: 12px; min-height: 46px; }
+body:not(:has(.admin-shell)) .store-cart-link { border-radius: 12px; background: #e8deef; color: #26324a; }
+body:not(:has(.admin-shell)) .store-cart-link:hover { background: #d9c9e5; }
+body:not(:has(.admin-shell)) .store-cart-link span { background: #e5a83b; color: #26324a; }
 
 @media (min-width: 761px) and (max-width: 1150px) {
-  body:has(.store-home) .store-header { grid-template-columns: 1fr auto; row-gap: .45rem; }
-  body:has(.store-home) .store-brand { grid-column: 1; grid-row: 1; }
-  body:has(.store-home) .store-actions { grid-column: 2; grid-row: 1; }
-  body:has(.store-home) .department-nav { grid-column: 1 / -1; grid-row: 2; justify-content: center; border-top: 1px solid #26324a1c; padding-top: .3rem; }
+  body:not(:has(.admin-shell)) .store-header { grid-template-columns: 1fr auto; row-gap: .45rem; }
+  body:not(:has(.admin-shell)) .store-brand { grid-column: 1; grid-row: 1; }
+  body:not(:has(.admin-shell)) .store-actions { grid-column: 2; grid-row: 1; }
+  body:not(:has(.admin-shell)) .department-nav { grid-column: 1 / -1; grid-row: 2; justify-content: center; border-top: 1px solid #26324a1c; padding-top: .3rem; }
 }
 
 .store-home .sdr-hero { background: #26324a; border-bottom-color: #e5a83b; }
@@ -164,11 +208,11 @@ body:has(.store-home) .store-cart-link span { background: #e5a83b; color: #26324
 .store-home .sdr-bulk-note a { color: #514276; }
 .store-home .sdr-enquiry-band { background: linear-gradient(90deg, #eee6f3ee, #f7f4ecdf), url('/images/botanical-hero-small.webp') right center / cover; border-color: #a58dbd66; border-radius: 16px; }
 
-body:has(.store-home) .store-footer { background: #26324a; }
-body:has(.store-home) .store-footer a,
-body:has(.store-home) .store-footer p { color: #f7f4ec; }
-body:has(.store-home) .mobile-store-nav a[aria-current="page"] { color: #514276; }
-body:has(.store-home) .home-whatsapp { background: #26324a; }
+body:not(:has(.admin-shell)) .store-footer { background: #26324a; }
+body:not(:has(.admin-shell)) .store-footer a,
+body:not(:has(.admin-shell)) .store-footer p { color: #f7f4ec; }
+body:not(:has(.admin-shell)) .mobile-store-nav a[aria-current="page"] { color: #514276; }
+body:not(:has(.admin-shell)) .home-whatsapp { background: #26324a; }
 
 @media (max-width: 640px) {
   .store-home .home-help-paths { grid-template-columns: 1fr; }
@@ -189,18 +233,18 @@ body:has(.store-home) .home-whatsapp { background: #26324a; }
 }
 
 @media (max-width: 760px) {
-  body:has(.store-home) .store-header {
+  body:not(:has(.admin-shell)) .store-header {
     grid-template-columns: 44px minmax(0, 1fr) 44px;
     gap: .35rem;
     padding: .55rem .8rem .7rem;
   }
-  body:has(.store-home) .mobile-menu { grid-column: 1; grid-row: 1; }
-  body:has(.store-home) .department-nav { display: none; }
-  body:has(.store-home) .store-brand { grid-column: 2; grid-row: 1; justify-items: center; min-width: 0; }
-  body:has(.store-home) .store-brand .brand-wordmark { font-size: clamp(1.55rem, 6vw, 2rem); }
-  body:has(.store-home) .store-brand small { font-size: .5rem; }
-  body:has(.store-home) .store-actions { display: contents; }
-  body:has(.store-home) .store-cart-link { grid-column: 3; grid-row: 1; background: transparent; }
-  body:has(.store-home) .store-search-wrap { grid-column: 1 / -1; grid-row: 2; width: 100%; }
-  body:has(.store-home) .store-search { width: 100%; }
+  body:not(:has(.admin-shell)) .mobile-menu { grid-column: 1; grid-row: 1; }
+  body:not(:has(.admin-shell)) .department-nav { display: none; }
+  body:not(:has(.admin-shell)) .store-brand { grid-column: 2; grid-row: 1; justify-items: center; min-width: 0; }
+  body:not(:has(.admin-shell)) .store-brand .brand-wordmark { font-size: clamp(1.55rem, 6vw, 2rem); }
+  body:not(:has(.admin-shell)) .store-brand small { font-size: .5rem; }
+  body:not(:has(.admin-shell)) .store-actions { display: contents; }
+  body:not(:has(.admin-shell)) .store-cart-link { grid-column: 3; grid-row: 1; background: transparent; }
+  body:not(:has(.admin-shell)) .store-search-wrap { grid-column: 1 / -1; grid-row: 2; width: 100%; }
+  body:not(:has(.admin-shell)) .store-search { width: 100%; }
 }

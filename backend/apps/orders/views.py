@@ -17,6 +17,7 @@ from .models import Order, OrderItem, OrderStatusHistory, DeliveryAssignment
 from .serializers import OrderSerializer
 from apps.accounts.serializers import AdminUserSerializer
 from apps.commerce.models import CartItem
+from apps.commerce.gift_customization import validate_gift_customization
 from apps.commerce.utils import get_best_offer
 from apps.payments.models import Payment
 from apps.catalog.models import Product, ProductVariant
@@ -260,6 +261,7 @@ class OrderViewSet(mixins.CreateModelMixin, viewsets.ReadOnlyModelViewSet):
             cart_item.product_id = product.id
             cart_item.quantity = quantity
             cart_item.variant = variant
+            cart_item.gift_customization = validate_gift_customization(data.get('gift_customization', {}), product)
 
             order_items_data.append({
                 'cart_item': cart_item,
@@ -302,6 +304,11 @@ class OrderViewSet(mixins.CreateModelMixin, viewsets.ReadOnlyModelViewSet):
             subtotal, total_discount, order_items_data = self._build_order_items_from_request(request)
             if not order_items_data:
                 return Response({'detail': 'Cart is empty'}, status=status.HTTP_400_BAD_REQUEST)
+
+        for data in order_items_data:
+            item = data['cart_item']
+            if item.product.category.slug == 'gifting' and item.quantity < 25:
+                raise RestValidationError({'detail': f'Return gifts require at least 25 pieces of {item.product.name}.'})
 
         net_items_total = subtotal - total_discount
         if net_items_total < 0:
@@ -391,6 +398,7 @@ class OrderViewSet(mixins.CreateModelMixin, viewsets.ReadOnlyModelViewSet):
                 applied_offer_name=data['offer'].name if data['offer'] else '',
                 discount_amount=data['discount_amount'],
                 variant_name=data.get('variant_name', ''),
+                gift_customization=getattr(data['cart_item'], 'gift_customization', {}),
             )
 
         OrderStatusHistory.objects.create(

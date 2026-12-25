@@ -17,7 +17,7 @@ function readCart() {
 }
 
 function lineData(item) {
-  return { product: item.productId, variant: item.variantId || null, quantity: item.quantity };
+  return { product: item.productId, variant: item.variantId || null, quantity: item.quantity, gift_customization: item.giftCustomization || {} };
 }
 
 function serverItems(rows) {
@@ -26,6 +26,7 @@ function serverItems(rows) {
     slug: row.product_slug, name: row.product_name, variantName: row.variant_name,
     price: row.product_price, lineTotal: row.line_total, image: row.product_image,
     stock: row.available_stock, quantity: row.quantity,
+    categorySlug: row.category_slug, giftCustomization: row.gift_customization || {},
   }));
 }
 
@@ -110,15 +111,17 @@ export function CartProvider({ children }) {
 
   async function addProducts(products) {
     if (loading || saving || awaitingCart) return false;
-    const lines = products.map(({ product, variant, amount = 1 }) => {
+    const lines = products.map(({ product, variant, amount = 1, giftCustomization }) => {
       const id = variant?.id ?? product.id;
+      const existing = items.find(item => item.id === id);
       const stock = variant?.stock ?? product.stock;
-      const quantity = (items.find(item => item.id === id)?.quantity ?? 0) + amount;
+      const quantity = (existing?.quantity ?? 0) + amount;
       return {
         id, stock, quantity, amount, productId: product.id, variantId: variant?.id,
         slug: product.slug, name: product.name, variantName: variant?.name,
         price: variant?.price ?? product.base_price, image: variant?.image || product.image_url,
-        available: product.is_available,
+        available: product.is_available, categorySlug: product.category_slug,
+        giftCustomization: giftCustomization ?? existing?.giftCustomization ?? {},
       };
     });
     if (lines.some(line => !Number.isInteger(line.amount) || line.amount < 1 || !line.available || line.quantity > line.stock)) return false;
@@ -135,8 +138,8 @@ export function CartProvider({ children }) {
     return true;
   }
 
-  function add(product, variant, amount = 1) {
-    return addProducts([{ product, variant, amount }]);
+  function add(product, variant, amount = 1, giftCustomization) {
+    return addProducts([{ product, variant, amount, giftCustomization }]);
   }
 
 

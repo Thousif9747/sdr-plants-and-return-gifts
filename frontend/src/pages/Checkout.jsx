@@ -117,7 +117,7 @@ export function Checkout({ demo = false }) {
         payload: {
           ...Object.fromEntries(new FormData(event.currentTarget)),
           payment_method: selectedMethod,
-          ...(!user && { items: items.map(item => ({ product: item.productId, variant: item.variantId || null, quantity: item.quantity })) }),
+          ...(!user && { items: items.map(item => ({ product: item.productId, variant: item.variantId || null, quantity: item.quantity, gift_customization: item.giftCustomization || {} })) }),
         },
       });
       clearCart();
@@ -139,6 +139,8 @@ export function Checkout({ demo = false }) {
       {demo && <p role="note">Checkout preview only. Use sample details to try the form. Order placement and location lookup require the store backend.</p>}
       {loading ? <p role="status">Loading your cart…</p> : awaitingCart ? <p><Link to="/cart">Return to your cart to retry syncing.</Link></p> : !items.length ? <p>Your cart is empty. <Link to="/shop">Browse plants</Link></p> : (
         <form className="store-form" onSubmit={submit}>
+          <h2>Review your items</h2>
+          <ul className="checkout-items">{items.map(item => <li key={item.id}><strong>{item.quantity} × {item.name}</strong>{item.categorySlug === 'gifting' && <span>Minimum 25 pieces</span>}{item.giftCustomization?.packaging && <small>Packaging: {item.giftCustomization.packaging.replaceAll('_', ' ')} · Ribbon: {item.giftCustomization.ribbon}{item.giftCustomization.message && ` · Message: ${item.giftCustomization.message}`}</small>}</li>)}</ul>
           <h2>Delivery address</h2>
           {!demo && <Button className="button-outline" onClick={useCurrentLocation} disabled={locating || checking}>
             {locating ? 'Finding your address…' : 'Use Current Location'}
@@ -245,7 +247,7 @@ export function OrderDetails() {
           <h1>{order.order_number}</h1>
           <p className="status-label">{label(order.current_status)}</p>
           <ul className="order-list">
-            {order.items.map(item => <li key={item.id}>{item.quantity} × {item.product_name}{item.variant_name && ` · ${item.variant_name}`}</li>)}
+            {order.items.map(item => <li key={item.id}>{item.quantity} × {item.product_name}{item.variant_name && ` · ${item.variant_name}`}{item.gift_customization?.packaging && <small> · Packaging: {item.gift_customization.packaging.replaceAll('_', ' ')} · Ribbon: {item.gift_customization.ribbon}{item.gift_customization.message && ` · Message: ${item.gift_customization.message}`}</small>}</li>)}
           </ul>
           <p>Delivery fee {money.format(order.shipping_fee ?? 0)}</p>
           <p className="cart-subtotal">Order total <strong>{money.format(order.total_amount)}</strong></p>

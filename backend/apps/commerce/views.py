@@ -6,12 +6,14 @@ from rest_framework import serializers, viewsets, permissions, status
 from rest_framework.response import Response
 from .models import CartItem, WishlistItem
 from .serializers import CartItemSerializer, WishlistItemSerializer
+from .gift_customization import validate_gift_customization
 
 
 class SyncCartLine(serializers.Serializer):
     product = serializers.UUIDField()
     variant = serializers.UUIDField(required=False, allow_null=True)
     quantity = serializers.IntegerField(min_value=0, max_value=10000)
+    gift_customization = serializers.JSONField(required=False)
 
 
 class CartItemViewSet(viewsets.ModelViewSet):
@@ -41,6 +43,9 @@ class CartItemViewSet(viewsets.ModelViewSet):
                     match.delete()
                     continue
                 product = Product.objects.select_related('category').filter(pk=line['product']).first()
+                if not product:
+                    raise serializers.ValidationError({'detail': 'A product in your cart is unavailable.'})
+                customization = validate_gift_customization(line.get('gift_customization', {}), product)
                 variant = ProductVariant.objects.filter(pk=variant_id, product=product, is_active=True).first() if variant_id else None
                 available = product and product.is_active and product.is_available and product.category.is_active
                 stock = (variant.stock if variant else product.stock) if available else 0
@@ -52,11 +57,12 @@ class CartItemViewSet(viewsets.ModelViewSet):
                     quantity = max(min(quantity, stock), item.quantity if item else 0)
                 elif quantity > stock:
                     raise serializers.ValidationError({'detail': 'The selected quantity is no longer in stock.'})
-                if item and item.quantity != quantity:
+                if item and (item.quantity != quantity or item.gift_customization != customization):
                     item.quantity = quantity
-                    item.save(update_fields=['quantity', 'updated_at'])
+                    item.gift_customization = customization
+                    item.save(update_fields=['quantity', 'gift_customization', 'updated_at'])
                 elif not item and quantity:
-                    CartItem.objects.create(user=request.user, product=product, variant=variant, quantity=quantity)
+                    CartItem.objects.create(user=request.user, product=product, variant=variant, quantity=quantity, gift_customization=customization)
 
         return Response(self.get_serializer(queryset, many=True).data)
 

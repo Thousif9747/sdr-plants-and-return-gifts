@@ -7,7 +7,29 @@ from rest_framework.test import APIClient
 from apps.accounts.models import User
 from apps.catalog.models import Category, Product
 from apps.payments.models import Payment
-from .models import Order
+from .models import Order, OrderItem
+
+
+class ReturnGiftCheckoutTests(TestCase):
+    def setUp(self):
+        self.user = User.objects.create_user(email='gifts@example.com', password='test-password', phone='9999999999')
+        category = Category.objects.create(name='Return Gifts', slug='gifting')
+        self.product = Product.objects.create(category=category, name='Gift Hamper', slug='gift-hamper', base_price=Decimal('120.00'), stock=30)
+        self.client = APIClient()
+        self.client.force_authenticate(self.user)
+
+    @patch('apps.orders.views.check_postal_code_serviceability')
+    def test_minimum_and_customization_survive_checkout(self, serviceability):
+        serviceability.return_value = {'serviceable': True, 'code': 'SERVICEABLE', 'message': 'Available'}
+        payload = {'payment_method': 'cod', 'items': [{'product': str(self.product.pk), 'quantity': 24}]}
+        rejected = self.client.post('/api/orders/', payload, format='json')
+        self.assertEqual(rejected.status_code, 400, rejected.data)
+        self.assertFalse(Order.objects.exists())
+        payload['items'][0]['quantity'] = 25
+        payload['items'][0]['gift_customization'] = {'packaging': 'kraft_wrap', 'ribbon': 'lavender', 'message': 'Thank you'}
+        accepted = self.client.post('/api/orders/', payload, format='json')
+        self.assertEqual(accepted.status_code, 201, accepted.data)
+        self.assertEqual(OrderItem.objects.get(order_id=accepted.data['id']).gift_customization['message'], 'Thank you')
 
 
 class GstInclusiveOrderCreationTests(TestCase):

@@ -31,7 +31,7 @@ export function AdminLayout() {
     <div className="admin-shell">
       <aside className={`admin-sidebar${menuOpen ? ' admin-sidebar-open' : ''}`}>
         <div className="admin-brand-row">
-          <Link to="/admin" className="admin-brand" onClick={() => setMenuOpen(false)}><Leaf size={26} aria-hidden="true" /> SDR Plants</Link>
+          <Link to="/admin" className="admin-brand" onClick={() => setMenuOpen(false)}><img src="/images/sdr-logo.png" alt="SDR Plants and Return Gifts" className="admin-brand-logo" /></Link>
           <button type="button" className="admin-menu-toggle" aria-label="Toggle admin navigation" aria-expanded={menuOpen} aria-controls="admin-navigation" onClick={() => setMenuOpen(open => !open)}><Menu size={22} /></button>
         </div>
         <nav id="admin-navigation" aria-label="Admin navigation">

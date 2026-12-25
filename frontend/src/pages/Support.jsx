@@ -23,6 +23,14 @@ export function Contact() {
   const topic = Object.hasOwn(topics, requestedTopic) ? requestedTopic : 'general';
   const serviceKey = params.get('service');
   const service = topic === 'garden' && Object.hasOwn(gardenServices, serviceKey) ? gardenServices[serviceKey] : '';
+  const giftProduct = topic === 'gifting' ? params.get('product') : null;
+  const giftDetails = giftProduct ? [
+    `I would like to enquire about ${giftProduct}.`,
+    `Quantity: ${params.get('quantity') || '25'} pieces`,
+    `Packaging: ${{ standard: 'Standard presentation', kraft_wrap: 'Kraft wrap', gift_box: 'Gift box' }[params.get('packaging')] || 'Standard presentation'}`,
+    `Ribbon: ${{ none: 'No ribbon', lavender: 'Lavender ribbon', gold: 'Gold ribbon' }[params.get('ribbon')] || 'No ribbon'}`,
+    params.get('message') ? `Gift message: ${params.get('message')}` : '',
+  ].filter(Boolean).join('\n') : '';
   const [message, setMessage] = useState(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -50,7 +58,7 @@ export function Contact() {
   return (
     <section className="store-section account-page">
       <h1>Contact SDR Plants</h1><StoreLocation />
-      <form key={service || topic} className="store-form" onSubmit={submit}>
+      <form key={service || giftDetails || topic} className="store-form" onSubmit={submit}>
         <Field label="Name" name="name" id="enquiry-name" autoComplete="name" maxLength={120} required />
         <Field label="Email" name="email" id="enquiry-email" type="email" autoComplete="email" required />
         <label className="field">Topic
@@ -59,7 +67,7 @@ export function Contact() {
           </select>
         </label>
         <Field label="Order reference (optional)" name="order_reference" id="enquiry-order" maxLength={24} />
-        <label className="field">Message<textarea name="message" rows={5} maxLength={2000} defaultValue={service ? `I would like to enquire about ${service}. ` : undefined} required /></label>
+        <label className="field">Message<textarea name="message" rows={5} maxLength={2000} defaultValue={giftDetails || (service ? `I would like to enquire about ${service}. ` : undefined)} required /></label>
         {message && <p role={message.success ? 'status' : 'alert'}>{message.text}</p>}
         <Button type="submit" disabled={submitting}>{submitting ? 'Sending…' : 'Send Enquiry'}</Button>
       </form>

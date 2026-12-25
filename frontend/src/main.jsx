@@ -7,6 +7,7 @@ import '@fontsource/manrope/400.css';
 import '@fontsource/manrope/700.css';
 import './styles/theme.css';
 import './styles/home-concept.css';
+import './styles/logo.css';
 import preview from './catalogPreview.js';
 import Cart from './pages/Cart.jsx';
 import { CartProvider } from './context/GuestCart.jsx';

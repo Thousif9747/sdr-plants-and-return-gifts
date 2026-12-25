@@ -31,13 +31,15 @@ function CatalogItem({ product, preferences }) {
   const purchasable = product.is_available && (variants.length
     ? variants.some(option => option.stock > 0)
     : product.stock > 0);
+  const giftMinimum = product.category_slug === 'gifting' ? 25 : 1;
+  const canMeetMinimum = variants.length ? variants.some(option => option.stock >= giftMinimum) : product.stock >= giftMinimum;
   const current = items.find(item => item.id === (variant?.id ?? product.id));
-  const atLimit = (current?.quantity ?? 0) >= (variant?.stock ?? product.stock);
+  const atLimit = (current?.quantity ?? 0) + giftMinimum > (variant?.stock ?? product.stock);
   const path = `/products/${product.slug}`;
 
   async function quickAdd(checkout = false) {
     setMessage('');
-    const added = await add(product, variant, 1);
+    const added = await add(product, variant, giftMinimum);
     if (!added) {
       setMessage('Could not add this item. Please try again.');
       return;
@@ -50,7 +52,7 @@ function CatalogItem({ product, preferences }) {
   }
 
   return (
-    <div className="catalog-tile catalog-shop-card">
+    <div className={`catalog-tile catalog-shop-card${product.category_slug === 'gifting' ? ' gift-photo-crop' : ''}`}>
       <Link to={path} aria-label={product.name}>
         <ProductCard product={{
           name: product.name,
@@ -63,7 +65,8 @@ function CatalogItem({ product, preferences }) {
         }} />
       </Link>
       {matches.length > 0 && <p className="finder-match">Suits {listFormat.format(matches)}.</p>}
-      {purchasable ? (
+      {product.category_slug === 'gifting' && <p className="gift-minimum-label">Minimum order: 25 pieces</p>}
+      {purchasable && canMeetMinimum ? (
         variants.some(option => option.bundle_plants?.length) ? <Link className="catalog-action" to={path}>Build Your Bundle</Link> :
         variants.length > 1 || variants.some(option => option.plant_size) ? <Link className="catalog-action" to={path}>Choose Options</Link> :
           <div className="catalog-card-actions">
