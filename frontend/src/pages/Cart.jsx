@@ -10,7 +10,7 @@ const money = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR
 export default function Cart() {
   const { items, changeQuantity, loading, saving, error, retry, awaitingCart } = useCart();
   const subtotal = items.reduce((sum, item) => sum + Math.round(Number(item.lineTotal ?? Number(item.price) * item.quantity) * 100), 0);
-  const belowGiftMinimum = items.some(item => item.categorySlug === 'gifting' && item.quantity < 25);
+  const belowGiftMinimum = !preview && items.some(item => item.categorySlug === 'gifting' && item.quantity < 25);
 
   return (
     <>
@@ -31,7 +31,7 @@ export default function Cart() {
                   {item.giftCustomization && Object.keys(item.giftCustomization).length > 0 && <p className="gift-cart-options">Packaging: {item.giftCustomization.packaging?.replaceAll('_', ' ')} · Ribbon: {item.giftCustomization.ribbon}{item.giftCustomization.message && ` · Message: ${item.giftCustomization.message}`}</p>}
                   <strong>{money.format(item.lineTotal ?? Number(item.price) * item.quantity)}</strong>
                   <div className="cart-stepper">
-                    <button type="button" aria-label={`Decrease quantity of ${item.name}`} disabled={saving || item.quantity <= (item.categorySlug === 'gifting' ? 25 : 1)} onClick={() => changeQuantity(item.id, item.quantity - 1)}><Minus size={17} /></button>
+                    <button type="button" aria-label={`Decrease quantity of ${item.name}`} disabled={saving || item.quantity <= (!preview && item.categorySlug === 'gifting' ? 25 : 1)} onClick={() => changeQuantity(item.id, item.quantity - 1)}><Minus size={17} /></button>
                     <span aria-live="polite">{item.quantity}</span>
                     <button type="button" aria-label={`Increase quantity of ${item.name}`} disabled={saving || item.quantity >= item.stock} onClick={() => changeQuantity(item.id, item.quantity + 1)}><Plus size={17} /></button>
                     <button type="button" aria-label={`Remove ${item.name}`} disabled={saving} onClick={() => changeQuantity(item.id, 0)}><Trash2 size={17} /></button>
