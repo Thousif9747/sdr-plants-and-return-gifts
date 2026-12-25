@@ -2,6 +2,8 @@ import StoreLocation from '../components/StoreLocation.jsx';
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { Button, Field } from '../components/DesignKit.jsx';
+import preview from '../catalogPreview.js';
+import { client } from '../config/client.js';
 
 const topics = {
   general: 'General question',
@@ -33,6 +35,11 @@ export function Contact() {
   ].filter(Boolean).join('\n') : '';
   const [message, setMessage] = useState(null);
   const [submitting, setSubmitting] = useState(false);
+  const product = params.get('product');
+  const quantity = params.get('quantity');
+  const whatsappEnquiry = `https://wa.me/${client.whatsapp}?text=${encodeURIComponent(
+    `Hello SDR Plants, I would like to enquire about ${product || 'your return gifts'}${quantity ? ` for ${quantity} pieces` : ''}.`
+  )}`;
 
   async function submit(event) {
     event.preventDefault();
@@ -58,7 +65,12 @@ export function Contact() {
   return (
     <section className="store-section account-page">
       <h1>Contact SDR Plants</h1><StoreLocation />
-      <form key={service || giftDetails || topic} className="store-form" onSubmit={submit}>
+      {preview ? (
+        <div className="store-form">
+          <p>Planning a bulk order? Send us your requirement on WhatsApp and we will confirm availability, pricing and delivery.</p>
+          <a className="button" href={whatsappEnquiry} target="_blank" rel="noopener noreferrer">Enquire on WhatsApp</a>
+        </div>
+      ) : <form key={service || giftDetails || topic} className="store-form" onSubmit={submit}>
         <Field label="Name" name="name" id="enquiry-name" autoComplete="name" maxLength={120} required />
         <Field label="Email" name="email" id="enquiry-email" type="email" autoComplete="email" required />
         <label className="field">Topic
@@ -70,7 +82,7 @@ export function Contact() {
         <label className="field">Message<textarea name="message" rows={5} maxLength={2000} defaultValue={giftDetails || (service ? `I would like to enquire about ${service}. ` : undefined)} required /></label>
         {message && <p role={message.success ? 'status' : 'alert'}>{message.text}</p>}
         <Button type="submit" disabled={submitting}>{submitting ? 'Sending…' : 'Send Enquiry'}</Button>
-      </form>
+      </form>}
     </section>
   );
 }

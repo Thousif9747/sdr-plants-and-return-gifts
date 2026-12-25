@@ -61,7 +61,7 @@ createRoot(document.getElementById('root')).render(
                 <Route path="/plant-finder" element={<PlantFinder />} />
                 <Route path="/categories" element={<Categories />} />
                 {!preview && <Route path="/delivery-check" element={<DeliveryCheck />} />}
-                {!preview && <Route path="/contact" element={<Contact />} />}
+                <Route path="/contact" element={<Contact />} />
                 {!preview && <Route path="/shipping" element={<ShippingHelp />} />}
                 {!preview && <Route path="/returns" element={<ReturnsHelp />} />}
                 <Route path="/plant-care" element={<ArticleList kind="care" />} />
