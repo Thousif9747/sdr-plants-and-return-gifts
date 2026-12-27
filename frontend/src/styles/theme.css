@@ -702,7 +702,7 @@ label.variant-swatches select { max-width: 100%; width: 100%; }
 :root { --color-ivory: #fff6f4; --color-cream: #fff0ec; --color-sand: #dce8d6; --color-forest: #0a4d3c; --color-forest-dark: #083e30; --color-ink: #212326; }
 .store-header-home { position: relative; }
 .category-intro { padding-bottom: 0; }
-#categories { position: sticky; top: 0; z-index: 9; width: 100%; max-width: none; margin: 0; padding: .65rem clamp(1rem, 4vw, 4rem); background: #fff6f4f5; border-bottom: 1px solid #dce8d6; backdrop-filter: blur(12px); }
+#categories { position: static; width: 100%; max-width: none; margin: 0; padding: .65rem clamp(1rem, 4vw, 4rem); background: #fff6f4f5; border-bottom: 1px solid #dce8d6; }
 #categories .section-heading { margin-bottom: .45rem; }
 #categories h2 { font-size: 1.2rem; margin: 0; }
 #categories .section-heading > a { font-size: .75rem; }
@@ -713,7 +713,7 @@ label.variant-swatches select { max-width: 100%; width: 100%; }
 .store-categories-compact .store-category span svg { display: none; }
 .catalog-action { background: #0a4d3c; color: white; border-radius: 8px; min-height: 46px; }
 .catalog-tile { background: white; border-radius: 16px; padding-bottom: .5rem; }
-#categories ~ .store-section { scroll-margin-top: 240px; }
+#categories ~ .store-section { scroll-margin-top: 1rem; }
 @media (max-width: 640px) {
   #categories { padding: .35rem .75rem; }
   #categories .section-heading { display: none; }
