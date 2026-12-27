@@ -28,7 +28,7 @@ export function Contact() {
   const giftProduct = topic === 'gifting' ? params.get('product') : null;
   const giftDetails = giftProduct ? [
     `I would like to enquire about ${giftProduct}.`,
-    `Quantity: ${params.get('quantity') || '25'} pieces`,
+    `Quantity: ${params.get('quantity') || '30'} pieces`,
     `Packaging: ${{ standard: 'Standard presentation', kraft_wrap: 'Kraft wrap', gift_box: 'Gift box' }[params.get('packaging')] || 'Standard presentation'}`,
     `Ribbon: ${{ none: 'No ribbon', lavender: 'Lavender ribbon', gold: 'Gold ribbon' }[params.get('ribbon')] || 'No ribbon'}`,
     params.get('message') ? `Gift message: ${params.get('message')}` : '',

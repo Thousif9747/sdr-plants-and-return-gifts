@@ -431,11 +431,11 @@ export function ProductDetails() {
   const price = variant?.price ?? product.base_price;
   const mrp = variant?.mrp ?? (Number(price) === Number(product.base_price) ? product.mrp : null);
   const available = product.is_available && stock > 0;
-  const giftMinimum = product.category_slug === 'gifting' ? 25 : 1;
+  const giftMinimum = product.category_slug === 'gifting' ? 30 : 1;
   const purchaseQuantity = giftMinimum > 1 ? Math.max(quantity, giftMinimum) : Math.min(Math.max(quantity, 1), Math.max(1, stock - inCart));
   const giftEnquiry = giftMinimum > 1 && purchaseQuantity > stock - inCart;
   const addDisabled = loading || savingCart || awaitingCart || !available || giftEnquiry;
-  const addLabel = !available ? 'Out of stock' : stock - inCart < giftMinimum ? 'Enquire for 25+ pieces' : 'Add to Cart';
+  const addLabel = !available ? 'Out of stock' : stock - inCart < giftMinimum ? 'Enquire for 30+ pieces' : 'Add to Cart';
   const giftCustomization = product.category_slug === 'gifting' ? { packaging: giftPackaging, ribbon: giftRibbon, message: giftMessage.trim() } : undefined;
   const giftEnquiryLink = `/contact?${new URLSearchParams({ topic: 'gifting', product: product.name, quantity: String(purchaseQuantity), packaging: giftPackaging, ribbon: giftRibbon, message: giftMessage.trim() })}`;
   async function addToCart() {
@@ -503,7 +503,7 @@ export function ProductDetails() {
           </label>
         </fieldset>}
         <div className="product-quantity">
-          <span>Quantity{giftMinimum > 1 ? ' · minimum 25' : ''}</span>
+          <span>Quantity{giftMinimum > 1 ? ' · minimum 30' : ''}</span>
           <button type="button" aria-label="Decrease quantity" disabled={purchaseQuantity <= giftMinimum} onClick={() => setQuantity(purchaseQuantity - 1)}>−</button>
           <output aria-live="polite">{purchaseQuantity}</output>
           <button type="button" aria-label="Increase quantity" disabled={giftMinimum === 1 && (addDisabled || purchaseQuantity >= stock - inCart)} onClick={() => setQuantity(purchaseQuantity + 1)}>+</button>

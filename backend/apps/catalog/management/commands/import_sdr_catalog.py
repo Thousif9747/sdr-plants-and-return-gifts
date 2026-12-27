@@ -27,15 +27,17 @@ CATEGORY_NAMES = {
     'gifting': 'Return Gifts',
     'indoor-plants': 'Indoor Plants',
     'outdoor-plants': 'Outdoor Plants',
+    'coir-products': 'Coir Products',
     'seeds': 'Seeds, Fertilizers & Soil Mix',
 }
 CATEGORY_ORDER = {
     'gifting': 0,
     'indoor-plants': 1,
     'outdoor-plants': 2,
-    'seeds': 3,
+    'coir-products': 3,
+    'seeds': 4,
 }
-SUPPLY_CATEGORIES = {'seeds'}
+SUPPLY_CATEGORIES = {'seeds', 'coir-products'}
 
 ANNOUNCEMENTS = (
     'Return gifts for every celebration',

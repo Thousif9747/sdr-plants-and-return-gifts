@@ -164,7 +164,7 @@ export function Checkout({ demo = false }) {
       ) : loading ? <p role="status">Loading your cart…</p> : awaitingCart ? <p><Link to="/cart">Return to your cart to retry syncing.</Link></p> : !items.length ? <p>Your cart is empty. <Link to="/shop">Browse plants</Link></p> : (
         <form className="store-form" onSubmit={submit}>
           <h2>Review your items</h2>
-          <ul className="checkout-items">{items.map(item => <li key={item.id}><strong>{item.quantity} × {item.name}</strong>{item.categorySlug === 'gifting' && <span>Minimum 25 pieces</span>}{item.giftCustomization?.packaging && <small>Packaging: {item.giftCustomization.packaging.replaceAll('_', ' ')} · Ribbon: {item.giftCustomization.ribbon}{item.giftCustomization.message && ` · Message: ${item.giftCustomization.message}`}</small>}</li>)}</ul>
+          <ul className="checkout-items">{items.map(item => <li key={item.id}><strong>{item.quantity} × {item.name}</strong>{item.categorySlug === 'gifting' && <span>Minimum 30 pieces</span>}{item.giftCustomization?.packaging && <small>Packaging: {item.giftCustomization.packaging.replaceAll('_', ' ')} · Ribbon: {item.giftCustomization.ribbon}{item.giftCustomization.message && ` · Message: ${item.giftCustomization.message}`}</small>}</li>)}</ul>
           <h2>Delivery address</h2>
           {!demo && <Button className="button-outline" onClick={useCurrentLocation} disabled={locating || checking}>
             {locating ? 'Finding your address…' : 'Use Current Location'}

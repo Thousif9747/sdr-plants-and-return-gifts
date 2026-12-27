@@ -31,7 +31,7 @@ function CatalogItem({ product, preferences }) {
   const purchasable = product.is_available && (variants.length
     ? variants.some(option => option.stock > 0)
     : product.stock > 0);
-  const giftMinimum = product.category_slug === 'gifting' ? 25 : 1;
+  const giftMinimum = product.category_slug === 'gifting' ? 30 : 1;
   const canMeetMinimum = variants.length ? variants.some(option => option.stock >= giftMinimum) : product.stock >= giftMinimum;
   const current = items.find(item => item.id === (variant?.id ?? product.id));
   const atLimit = (current?.quantity ?? 0) + giftMinimum > (variant?.stock ?? product.stock);
@@ -65,7 +65,7 @@ function CatalogItem({ product, preferences }) {
         }} />
       </Link>
       {matches.length > 0 && <p className="finder-match">Suits {listFormat.format(matches)}.</p>}
-      {product.category_slug === 'gifting' && <p className="gift-minimum-label">Minimum order: 25 pieces</p>}
+      {product.category_slug === 'gifting' && <p className="gift-minimum-label">Minimum order: 30 pieces</p>}
       {purchasable && canMeetMinimum ? (
         variants.some(option => option.bundle_plants?.length) ? <Link className="catalog-action" to={path}>Build Your Bundle</Link> :
         variants.length > 1 || variants.some(option => option.plant_size) ? <Link className="catalog-action" to={path}>Choose Options</Link> :
