@@ -280,6 +280,27 @@ export function StoreHome() {
         </div>
         <HomeProductPages query="category=gifting&ordering=-base_price" pageSize={6} label="Premium return gifts" empty="Return gifts will appear here soon." />
       </section>
+      <section className="store-section sdr-showcase sdr-showcase-alt">
+        <div className="section-heading">
+          <div><span className="sdr-kicker">Medicinal, jasmine &amp; flowering plants</span><h2>Plants &amp; Blooms for Every Corner</h2><p>From Tulsi and Aloe Vera to hibiscus, malli and ixora — fresh outdoor plants starting at ₹40.</p></div>
+          <Link to={shopLink('outdoor-plants')}>Shop Outdoor Plants <ArrowRight size={17} aria-hidden="true" /></Link>
+        </div>
+        <HomeProductPages query="category=outdoor-plants" pageSize={6} label="Outdoor plants" empty="Outdoor plants will appear here soon." />
+      </section>
+      <section className="store-section sdr-showcase">
+        <div className="section-heading">
+          <div><span className="sdr-kicker">Pothos, crotons &amp; succulents</span><h2>Green Companions for Indoors</h2><p>Easy-care indoor plants and succulents to brighten your shelves, desks and living spaces.</p></div>
+          <Link to={shopLink('indoor-plants')}>Shop Indoor Plants <ArrowRight size={17} aria-hidden="true" /></Link>
+        </div>
+        <HomeProductPages query="category=indoor-plants" pageSize={6} label="Indoor plants" empty="Indoor plants will appear here soon." />
+      </section>
+      <section className="store-section sdr-showcase sdr-showcase-alt">
+        <div className="section-heading">
+          <div><span className="sdr-kicker">Natural coir collection</span><h2>Coir Craft for Home &amp; Garden</h2><p>Handcrafted coir stands, trays, mats, pots, stools and gift sets made from natural coconut fibre.</p></div>
+          <Link to={shopLink('coir-products')}>Shop Coir Products <ArrowRight size={17} aria-hidden="true" /></Link>
+        </div>
+        <HomeProductPages query="category=coir-products" pageSize={6} label="Coir products" empty="Coir products will appear here soon." />
+      </section>
       <section className="store-section">
         <div className="sdr-enquiry-band">
           <div><h2>Planning a function or a bulk order?</h2><p>Send us your requirements, quantity and delivery details through the enquiry form or WhatsApp.</p></div>
